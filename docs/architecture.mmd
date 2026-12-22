@@ -1,0 +1,42 @@
+flowchart TD
+    S["Student"]
+    I["Instructor"]
+
+    subgraph APP["SvelteKit app (runs in the browser)"]
+        SS["Student screens<br/>(sign-in, consent, score entry, partner confirm, records, pre/post)"]
+        IS["Instructor screens<br/>(sections, dashboard, approval, Excel/CSV export)"]
+
+        subgraph SCORE["Client-side scoring"]
+            direction LR
+            NORMS["Norms JSON files"]
+            ENG["Scoring engine"]
+            NORMS --> ENG
+        end
+
+        OFFLINE["Browser offline storage"]
+
+        SS -- raw results --> SCORE
+        SCORE -- computed results --> SS
+        SS <--> OFFLINE
+        IS <--> OFFLINE
+    end
+
+    subgraph INFRA["Infrastructure"]
+        direction LR
+
+        subgraph FB["Firebase"]
+            AUTH["Authentication<br/>(Google Sign-In)"]
+            FS["Cloud Firestore"]
+        end
+
+        subgraph VERCEL["Vercel"]
+            DEPLOY["Build and Deployment"]
+        end
+    end
+
+    S --> SS
+    I --> IS
+
+    APP -- sign-in --> AUTH
+    APP <-- "reads, writes and synchronization" --> FS
+    DEPLOY -- "serves the static app" --> APP
