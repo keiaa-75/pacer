@@ -45,8 +45,7 @@
     "Above Average": 4,
     "Average": 3,
     "Below Average": 2,
-    "Poor": 1,
-    "Very Poor": 0
+    "Poor": 1
   },
   "inclusion": { "default": "optional" },
   "sourceReference": "standard.md#4-vertical-jump",

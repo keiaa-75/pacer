@@ -1,5 +1,3 @@
-// File: src/lib/scoring/configs/validation.ts
-
 import { z } from 'zod';
 
 // Enum validators
@@ -20,29 +18,32 @@ const AgeBandSchema = z.object({
   message: 'Age band max must be >= min'
 });
 
-// Norm range validator
+// Norm range validator (made inclusive flags optional but required if boundary is present)
 const NormRangeSchema = z.object({
   min: z.number().optional(),
   max: z.number().optional(),
-  minInclusive: z.boolean(),
-  maxInclusive: z.boolean(),
+  minInclusive: z.boolean().optional(),
+  maxInclusive: z.boolean().optional(),
   classification: z.string().min(1)
 }).refine(data => {
-  // At least one boundary must be defined
   if (data.min === undefined && data.max === undefined) {
     return false;
   }
-  // If both are defined, min must be <= max
+  if (data.min !== undefined && data.minInclusive === undefined) {
+    return false;
+  }
+  if (data.max !== undefined && data.maxInclusive === undefined) {
+    return false;
+  }
   if (data.min !== undefined && data.max !== undefined) {
     if (data.min > data.max) return false;
-    // If min === max, both must be inclusive
     if (data.min === data.max && (!data.minInclusive || !data.maxInclusive)) {
       return false;
     }
   }
   return true;
 }, {
-  message: 'Invalid range: min must be <= max, and if min === max, both must be inclusive'
+  message: 'Invalid range: must have min/max with corresponding inclusive flags, and min <= max'
 });
 
 // Norm group validator
@@ -125,7 +126,6 @@ export const TestConfigSchema = z.object({
   rulingReferences: z.array(z.string()).optional(),
   configVersion: z.string().min(1)
 }).refine(data => {
-  // Ungraded tests cannot have points
   if (data.inclusion.default === 'ungraded') {
     return Object.keys(data.points).length === 0;
   }
@@ -133,7 +133,6 @@ export const TestConfigSchema = z.object({
 }, {
   message: 'Ungraded tests cannot have point mappings'
 }).refine(data => {
-  // Structured input must have inputReduction
   if (data.inputShape === 'structured') {
     return data.inputReduction !== undefined;
   }
@@ -141,7 +140,6 @@ export const TestConfigSchema = z.object({
 }, {
   message: 'Structured input shape requires inputReduction strategy'
 }).refine(data => {
-  // Repeated attempts must have attempts config
   if (data.inputShape === 'repeated-attempts') {
     return data.attempts !== undefined;
   }
@@ -149,7 +147,6 @@ export const TestConfigSchema = z.object({
 }, {
   message: 'Repeated attempts input shape requires attempts configuration'
 }).refine(data => {
-  // Paired input must have compositeAggregation
   if (data.inputShape === 'paired') {
     return data.compositeAggregation !== undefined;
   }
@@ -201,7 +198,6 @@ export function validateNormRanges(ranges: z.infer<typeof NormRangeSchema>[]): V
   const errors: string[] = [];
   const warnings: string[] = [];
   
-  // Check for gaps and overlaps
   const sortedRanges = [...ranges].sort((a, b) => {
     const aMin = a.min ?? -Infinity;
     const bMin = b.min ?? -Infinity;
@@ -212,25 +208,30 @@ export function validateNormRanges(ranges: z.infer<typeof NormRangeSchema>[]): V
     const current = sortedRanges[i];
     const next = sortedRanges[i + 1];
     
-    const currentMax = current.max ?? Infinity;
-    const nextMin = next.min ?? -Infinity;
+    const min1 = current.min ?? -Infinity;
+    const max1 = current.max ?? Infinity;
+    const min2 = next.min ?? -Infinity;
+    const max2 = next.max ?? Infinity;
     
-    // Check for overlap
-    if (currentMax > nextMin) {
-      // Overlap detected - this is only allowed if overlapResolution is set
+    // Proper interval overlap check
+    let r1StartsBeforeR2Ends = false;
+    if (min1 < max2) r1StartsBeforeR2Ends = true;
+    else if (min1 === max2) r1StartsBeforeR2Ends = (current.minInclusive === true && next.maxInclusive === true);
+    
+    let r2StartsBeforeR1Ends = false;
+    if (min2 < max1) r2StartsBeforeR1Ends = true;
+    else if (min2 === max1) r2StartsBeforeR1Ends = (next.minInclusive === true && current.maxInclusive === true);
+    
+    if (r1StartsBeforeR2Ends && r2StartsBeforeR1Ends) {
       warnings.push(`Potential overlap between "${current.classification}" and "${next.classification}"`);
     }
     
-    // Check for gaps
-    if (currentMax < nextMin) {
-      // Gap detected
-      if (current.maxInclusive && next.minInclusive) {
-        // Both inclusive, check if there's a gap
-        if (currentMax + 1 < nextMin) {
-          warnings.push(`Gap between "${current.classification}" (max: ${currentMax}) and "${next.classification}" (min: ${nextMin})`);
-        }
-      } else {
-        warnings.push(`Gap between "${current.classification}" and "${next.classification}"`);
+    // Proper gap check
+    if (max1 < min2) {
+      warnings.push(`Gap between "${current.classification}" (max: ${max1}) and "${next.classification}" (min: ${min2})`);
+    } else if (max1 === min2) {
+      if (current.maxInclusive === false && next.minInclusive === false) {
+        warnings.push(`Gap at value ${max1} between "${current.classification}" and "${next.classification}" (both exclusive)`);
       }
     }
   }
@@ -242,24 +243,34 @@ export function validateNormRanges(ranges: z.infer<typeof NormRangeSchema>[]): V
   };
 }
 
-export function validateAgeBands(ageBands: z.infer<typeof AgeBandSchema>[]): ValidationResult {
+// Group age bands by sex/variation to prevent false overlap warnings
+export function validateNormGroups(normGroups: z.infer<typeof NormGroupSchema>[]): ValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
   
-  const sortedBands = [...ageBands].sort((a, b) => a.min - b.min);
-  
-  for (let i = 0; i < sortedBands.length - 1; i++) {
-    const current = sortedBands[i];
-    const next = sortedBands[i + 1];
-    
-    // Check for overlap
-    if (current.max >= next.min) {
-      errors.push(`Age bands overlap: ${current.min}-${current.max} and ${next.min}-${next.max}`);
+  const groups = new Map<string, z.infer<typeof AgeBandSchema>[]>();
+  for (const group of normGroups) {
+    const key = `${group.sex || 'any'}_${group.variation || 'any'}`;
+    if (!groups.has(key)) {
+      groups.set(key, []);
     }
-    
-    // Check for gaps
-    if (current.max + 1 < next.min) {
-      warnings.push(`Gap in age bands: ${current.max} to ${next.min}`);
+    if (group.ageBand) {
+      groups.get(key)!.push(group.ageBand);
+    }
+  }
+  
+  for (const [key, ageBands] of groups) {
+    const sortedBands = [...ageBands].sort((a, b) => a.min - b.min);
+    for (let i = 0; i < sortedBands.length - 1; i++) {
+      const current = sortedBands[i];
+      const next = sortedBands[i + 1];
+      
+      if (current.max >= next.min) {
+        errors.push(`Age bands overlap in group ${key}: ${current.min}-${current.max} and ${next.min}-${next.max}`);
+      }
+      if (current.max + 1 < next.min) {
+        warnings.push(`Gap in age bands in group ${key}: ${current.max} to ${next.min}`);
+      }
     }
   }
   
@@ -285,14 +296,12 @@ export function validatePointMappings(
     return { success: errors.length === 0, errors, warnings };
   }
   
-  // Check that all classifications have point mappings
   for (const classification of classifications) {
     if (!(classification in points)) {
       warnings.push(`Classification "${classification}" has no point mapping (may be intentional)`);
     }
   }
   
-  // Check for orphaned point mappings
   for (const key of Object.keys(points)) {
     if (!classifications.includes(key)) {
       errors.push(`Point mapping for "${key}" has no corresponding classification`);

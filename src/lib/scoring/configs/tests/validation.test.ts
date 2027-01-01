@@ -1,12 +1,10 @@
-// File: src/lib/scoring/configs/tests/validation.test.ts
-
 import { describe, it, expect } from 'vitest';
 import { 
   TestConfigSchema, 
   AssessmentPlanSchema, 
   GradingScaleSchema,
   validateNormRanges,
-  validateAgeBands,
+  validateNormGroups,
   validatePointMappings
 } from '../validation';
 
@@ -94,17 +92,11 @@ describe('Test Configuration Validation', () => {
     
     for (const { name, config } of testsWithAgeBands) {
       it(`${name} should have valid age bands`, () => {
-        const ageBands = config.norms
-          .filter(n => n.ageBand)
-          .map(n => n.ageBand!);
-        
-        if (ageBands.length > 0) {
-          const result = validateAgeBands(ageBands);
-          if (result.warnings.length > 0) {
-            console.warn(`${name} age band warnings:`, result.warnings);
-          }
-          expect(result.success).toBe(true);
+        const result = validateNormGroups(config.norms);
+        if (result.warnings.length > 0) {
+          console.warn(`${name} age band warnings:`, result.warnings);
         }
+        expect(result.success).toBe(true);
       });
     }
   });
