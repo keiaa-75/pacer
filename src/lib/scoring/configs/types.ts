@@ -77,6 +77,9 @@ export interface TestConfig {
   contextDimensions: ContextDimensions;
   norms: NormGroup[];
   
+  // Classification order (for overlap resolution)
+  classificationOrder: string[];
+  
   // Points & Inclusion
   points: Record<string, number>;
   inclusion: {
