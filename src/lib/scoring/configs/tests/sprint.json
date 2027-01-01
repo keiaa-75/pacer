@@ -2,6 +2,7 @@
   "id": "sprint",
   "displayName": "40-Meter Sprint",
   "category": "skill-related",
+  "description": "Reach-the-mark interpretation. Best of up to 3 trials, recorded to 2 decimals.",
   "inputShape": "repeated-attempts",
   "canonicalUnit": "s",
   "precision": 2,

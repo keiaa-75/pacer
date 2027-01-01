@@ -1,0 +1,18 @@
+{
+  "id": "health-related",
+  "displayName": "Health-Related Fitness Battery (Day 1)",
+  "description": "Required for all students (CSPEAR and non-CSPEAR).",
+  "activities": [
+    { "testId": "bmi", "inclusion": "required" },
+    { "testId": "step-test", "inclusion": "required" },
+    { "testId": "sit-and-reach", "inclusion": "required" },
+    { "testId": "back-extension", "inclusion": "required" },
+    { "testId": "zipper", "inclusion": "required" },
+    { "testId": "push-up", "inclusion": "required" },
+    { "testId": "sit-up", "inclusion": "required" },
+    { "testId": "squat", "inclusion": "required" }
+  ],
+  "sourceReference": "standard.md (Suggested PFT administration schedules)",
+  "rulingReferences": ["rulings.md#51-health-related-activities"],
+  "configVersion": "1.0.0"
+}

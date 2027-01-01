@@ -1,0 +1,50 @@
+{
+  "id": "beep-test",
+  "displayName": "Beep Test (20m Multistage Fitness Test)",
+  "category": "skill-related",
+  "description": "Classification uses the last fully completed level. Level/shuttle detail is preserved as raw data.",
+  "inputShape": "structured",
+  "inputReduction": { "strategy": "beep-test-completed-level" },
+  "canonicalUnit": "level",
+  "precision": 0,
+  "roundingMode": "none",
+  "performanceDirection": "higher",
+  "contextDimensions": { "sex": true },
+  "norms": [
+    {
+      "sex": "male",
+      "ranges": [
+        { "min": 13, "minInclusive": false, "classification": "Excellent" },
+        { "min": 11, "minInclusive": true, "max": 13, "maxInclusive": true, "classification": "Very Good" },
+        { "min": 9, "minInclusive": true, "max": 11, "maxInclusive": true, "classification": "Good" },
+        { "min": 7, "minInclusive": true, "max": 9, "maxInclusive": true, "classification": "Average" },
+        { "min": 5, "minInclusive": true, "max": 7, "maxInclusive": true, "classification": "Poor" },
+        { "max": 5, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ranges": [
+        { "min": 12, "minInclusive": false, "classification": "Excellent" },
+        { "min": 10, "minInclusive": true, "max": 12, "maxInclusive": true, "classification": "Very Good" },
+        { "min": 8, "minInclusive": true, "max": 10, "maxInclusive": true, "classification": "Good" },
+        { "min": 6, "minInclusive": true, "max": 8, "maxInclusive": true, "classification": "Average" },
+        { "min": 4, "minInclusive": true, "max": 6, "maxInclusive": true, "classification": "Poor" },
+        { "max": 4, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    }
+  ],
+  "overlapResolution": "higherRating",
+  "points": {
+    "Excellent": 6,
+    "Very Good": 5,
+    "Good": 4,
+    "Average": 3,
+    "Poor": 1,
+    "Very Poor": 0
+  },
+  "inclusion": { "default": "optional" },
+  "sourceReference": "standard.md#1-beep-test",
+  "rulingReferences": ["rulings.md#42-beep-test"],
+  "configVersion": "1.0.0"
+}

@@ -1,0 +1,183 @@
+{
+  "id": "sit-up",
+  "displayName": "Sit-Up",
+  "category": "health-related",
+  "description": "Valid repetitions completed within 60 seconds.",
+  "inputShape": "scalar",
+  "canonicalUnit": "repetitions",
+  "precision": 0,
+  "roundingMode": "none",
+  "performanceDirection": "higher",
+  "contextDimensions": { "sex": true, "age": true },
+  "norms": [
+    {
+      "sex": "male",
+      "ageBand": { "min": 18, "max": 25 },
+      "ranges": [
+        { "min": 49, "minInclusive": false, "classification": "Excellent" },
+        { "min": 44, "minInclusive": true, "max": 49, "maxInclusive": true, "classification": "Good" },
+        { "min": 39, "minInclusive": true, "max": 43, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 35, "minInclusive": true, "max": 38, "maxInclusive": true, "classification": "Average" },
+        { "min": 31, "minInclusive": true, "max": 34, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 25, "minInclusive": true, "max": 30, "maxInclusive": true, "classification": "Poor" },
+        { "max": 25, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 26, "max": 35 },
+      "ranges": [
+        { "min": 45, "minInclusive": false, "classification": "Excellent" },
+        { "min": 40, "minInclusive": true, "max": 45, "maxInclusive": true, "classification": "Good" },
+        { "min": 35, "minInclusive": true, "max": 39, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 31, "minInclusive": true, "max": 34, "maxInclusive": true, "classification": "Average" },
+        { "min": 29, "minInclusive": true, "max": 30, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 22, "minInclusive": true, "max": 28, "maxInclusive": true, "classification": "Poor" },
+        { "max": 22, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 36, "max": 45 },
+      "ranges": [
+        { "min": 41, "minInclusive": false, "classification": "Excellent" },
+        { "min": 35, "minInclusive": true, "max": 41, "maxInclusive": true, "classification": "Good" },
+        { "min": 30, "minInclusive": true, "max": 34, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 27, "minInclusive": true, "max": 29, "maxInclusive": true, "classification": "Average" },
+        { "min": 23, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 17, "minInclusive": true, "max": 22, "maxInclusive": true, "classification": "Poor" },
+        { "max": 17, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 46, "max": 55 },
+      "ranges": [
+        { "min": 35, "minInclusive": false, "classification": "Excellent" },
+        { "min": 29, "minInclusive": true, "max": 35, "maxInclusive": true, "classification": "Good" },
+        { "min": 25, "minInclusive": true, "max": 28, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 22, "minInclusive": true, "max": 24, "maxInclusive": true, "classification": "Average" },
+        { "min": 18, "minInclusive": true, "max": 21, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 13, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Poor" },
+        { "max": 13, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 56, "max": 65 },
+      "ranges": [
+        { "min": 31, "minInclusive": false, "classification": "Excellent" },
+        { "min": 25, "minInclusive": true, "max": 31, "maxInclusive": true, "classification": "Good" },
+        { "min": 21, "minInclusive": true, "max": 24, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 17, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Average" },
+        { "min": 13, "minInclusive": true, "max": 16, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 9, "minInclusive": true, "max": 12, "maxInclusive": true, "classification": "Poor" },
+        { "max": 9, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 66, "max": 200 },
+      "ranges": [
+        { "min": 28, "minInclusive": false, "classification": "Excellent" },
+        { "min": 22, "minInclusive": true, "max": 28, "maxInclusive": true, "classification": "Good" },
+        { "min": 19, "minInclusive": true, "max": 21, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 15, "minInclusive": true, "max": 18, "maxInclusive": true, "classification": "Average" },
+        { "min": 11, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 7, "minInclusive": true, "max": 10, "maxInclusive": true, "classification": "Poor" },
+        { "max": 7, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 18, "max": 25 },
+      "ranges": [
+        { "min": 43, "minInclusive": false, "classification": "Excellent" },
+        { "min": 37, "minInclusive": true, "max": 43, "maxInclusive": true, "classification": "Good" },
+        { "min": 33, "minInclusive": true, "max": 36, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 29, "minInclusive": true, "max": 32, "maxInclusive": true, "classification": "Average" },
+        { "min": 25, "minInclusive": true, "max": 28, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 18, "minInclusive": true, "max": 24, "maxInclusive": true, "classification": "Poor" },
+        { "max": 18, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 26, "max": 35 },
+      "ranges": [
+        { "min": 39, "minInclusive": false, "classification": "Excellent" },
+        { "min": 33, "minInclusive": true, "max": 39, "maxInclusive": true, "classification": "Good" },
+        { "min": 29, "minInclusive": true, "max": 32, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 25, "minInclusive": true, "max": 28, "maxInclusive": true, "classification": "Average" },
+        { "min": 21, "minInclusive": true, "max": 24, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 13, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Poor" },
+        { "max": 13, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 36, "max": 45 },
+      "ranges": [
+        { "min": 33, "minInclusive": false, "classification": "Excellent" },
+        { "min": 27, "minInclusive": true, "max": 33, "maxInclusive": true, "classification": "Good" },
+        { "min": 23, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 19, "minInclusive": true, "max": 22, "maxInclusive": true, "classification": "Average" },
+        { "min": 15, "minInclusive": true, "max": 18, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 7, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Poor" },
+        { "max": 7, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 46, "max": 55 },
+      "ranges": [
+        { "min": 27, "minInclusive": false, "classification": "Excellent" },
+        { "min": 22, "minInclusive": true, "max": 27, "maxInclusive": true, "classification": "Good" },
+        { "min": 18, "minInclusive": true, "max": 21, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 14, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Average" },
+        { "min": 10, "minInclusive": true, "max": 13, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 5, "minInclusive": true, "max": 9, "maxInclusive": true, "classification": "Poor" },
+        { "max": 5, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 56, "max": 65 },
+      "ranges": [
+        { "min": 24, "minInclusive": false, "classification": "Excellent" },
+        { "min": 18, "minInclusive": true, "max": 24, "maxInclusive": true, "classification": "Good" },
+        { "min": 13, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 10, "minInclusive": true, "max": 12, "maxInclusive": true, "classification": "Average" },
+        { "min": 7, "minInclusive": true, "max": 9, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 3, "minInclusive": true, "max": 6, "maxInclusive": true, "classification": "Poor" },
+        { "max": 3, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 66, "max": 200 },
+      "ranges": [
+        { "min": 23, "minInclusive": false, "classification": "Excellent" },
+        { "min": 17, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Good" },
+        { "min": 14, "minInclusive": true, "max": 16, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 11, "minInclusive": true, "max": 13, "maxInclusive": true, "classification": "Average" },
+        { "min": 5, "minInclusive": true, "max": 10, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 2, "minInclusive": true, "max": 4, "maxInclusive": true, "classification": "Poor" },
+        { "max": 2, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    }
+  ],
+  "points": {
+    "Excellent": 6,
+    "Good": 5,
+    "Above Average": 4,
+    "Average": 3,
+    "Below Average": 2,
+    "Poor": 1,
+    "Very Poor": 0
+  },
+  "inclusion": { "default": "required" },
+  "sourceReference": "standard.md#43-sit-up",
+  "rulingReferences": ["rulings.md#32-sit-up-duration"],
+  "configVersion": "1.0.0"
+}

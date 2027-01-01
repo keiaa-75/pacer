@@ -1,0 +1,15 @@
+{
+  "id": "skill-related-non-cspear",
+  "displayName": "Skill-Related Fitness Battery (Day 2) — Non-CSPEAR Students",
+  "description": "Optional for non-CSPEAR students. Only tests actually administered belong in the grade denominator.",
+  "activities": [
+    { "testId": "beep-test", "inclusion": "optional" },
+    { "testId": "sprint", "inclusion": "optional" },
+    { "testId": "t-test", "inclusion": "optional" },
+    { "testId": "vertical-jump", "inclusion": "optional" },
+    { "testId": "medicine-ball", "inclusion": "optional" }
+  ],
+  "sourceReference": "standard.md (Non-CSPEAR students schedule)",
+  "rulingReferences": ["rulings.md#52-skill-related-activities"],
+  "configVersion": "1.0.0"
+}

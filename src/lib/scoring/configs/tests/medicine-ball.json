@@ -1,0 +1,45 @@
+{
+  "id": "medicine-ball",
+  "displayName": "Seated Medicine Ball Throw",
+  "category": "skill-related",
+  "description": "Exactly 3 attempts total. Classification against sex-specific mean. Equality to mean = Average.",
+  "inputShape": "repeated-attempts",
+  "canonicalUnit": "m",
+  "precision": 2,
+  "roundingMode": "none",
+  "performanceDirection": "higher",
+  "attempts": {
+    "min": 3,
+    "max": 3,
+    "defaultSelection": "best",
+    "allowedSelections": ["best", "higher", "lower", "average"]
+  },
+  "contextDimensions": { "sex": true },
+  "norms": [
+    {
+      "sex": "male",
+      "ranges": [
+        { "min": 7.71, "minInclusive": false, "classification": "Excellent" },
+        { "min": 7.71, "minInclusive": true, "max": 7.71, "maxInclusive": true, "classification": "Average" },
+        { "max": 7.71, "maxInclusive": false, "classification": "Below Average" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ranges": [
+        { "min": 5.54, "minInclusive": false, "classification": "Excellent" },
+        { "min": 5.54, "minInclusive": true, "max": 5.54, "maxInclusive": true, "classification": "Average" },
+        { "max": 5.54, "maxInclusive": false, "classification": "Below Average" }
+      ]
+    }
+  ],
+  "points": {
+    "Excellent": 6,
+    "Average": 3,
+    "Below Average": 1
+  },
+  "inclusion": { "default": "optional" },
+  "sourceReference": "standard.md#5-seated-medicine-ball-throw",
+  "rulingReferences": ["rulings.md#44-seated-medicine-ball-throw"],
+  "configVersion": "1.0.0"
+}

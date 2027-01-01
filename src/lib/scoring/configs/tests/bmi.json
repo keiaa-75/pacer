@@ -2,6 +2,7 @@
   "id": "bmi",
   "displayName": "BMI (Body Mass Index)",
   "category": "health-related",
+  "description": "Derived measurement: weight (kg) / height (m)²",
   "inputShape": "derived",
   "canonicalUnit": "kg/m²",
   "precision": 1,

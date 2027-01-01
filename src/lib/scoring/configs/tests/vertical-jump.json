@@ -1,0 +1,55 @@
+{
+  "id": "vertical-jump",
+  "displayName": "Vertical Jump",
+  "category": "skill-related",
+  "description": "Distance between standing reach and maximum jump height. As many attempts as needed.",
+  "inputShape": "repeated-attempts",
+  "canonicalUnit": "cm",
+  "precision": 0,
+  "roundingMode": "half-away-from-zero",
+  "performanceDirection": "higher",
+  "attempts": {
+    "min": 1,
+    "max": 99,
+    "defaultSelection": "best",
+    "allowedSelections": ["best", "higher", "lower", "average"]
+  },
+  "contextDimensions": { "sex": true },
+  "norms": [
+    {
+      "sex": "male",
+      "ranges": [
+        { "min": 70, "minInclusive": false, "classification": "Excellent" },
+        { "min": 61, "minInclusive": true, "max": 70, "maxInclusive": true, "classification": "Very Good" },
+        { "min": 51, "minInclusive": true, "max": 60, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 41, "minInclusive": true, "max": 50, "maxInclusive": true, "classification": "Average" },
+        { "min": 31, "minInclusive": true, "max": 40, "maxInclusive": true, "classification": "Below Average" },
+        { "max": 30, "maxInclusive": true, "classification": "Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ranges": [
+        { "min": 60, "minInclusive": false, "classification": "Excellent" },
+        { "min": 51, "minInclusive": true, "max": 60, "maxInclusive": true, "classification": "Very Good" },
+        { "min": 41, "minInclusive": true, "max": 50, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 31, "minInclusive": true, "max": 40, "maxInclusive": true, "classification": "Average" },
+        { "min": 21, "minInclusive": true, "max": 30, "maxInclusive": true, "classification": "Below Average" },
+        { "max": 20, "maxInclusive": true, "classification": "Poor" }
+      ]
+    }
+  ],
+  "points": {
+    "Excellent": 6,
+    "Very Good": 5,
+    "Above Average": 4,
+    "Average": 3,
+    "Below Average": 2,
+    "Poor": 1,
+    "Very Poor": 0
+  },
+  "inclusion": { "default": "optional" },
+  "sourceReference": "standard.md#4-vertical-jump",
+  "rulingReferences": ["rulings.md#36-missing-values-in-back-extension-and-vertical-jump"],
+  "configVersion": "1.0.0"
+}

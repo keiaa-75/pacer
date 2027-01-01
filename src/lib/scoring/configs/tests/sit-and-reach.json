@@ -1,0 +1,58 @@
+{
+  "id": "sit-and-reach",
+  "displayName": "Sit and Reach",
+  "category": "health-related",
+  "description": "Signed centimetre measurement from the base of the foot. Positive = beyond toes, negative = before toes.",
+  "inputShape": "repeated-attempts",
+  "canonicalUnit": "cm",
+  "precision": 0,
+  "roundingMode": "half-away-from-zero",
+  "performanceDirection": "higher",
+  "attempts": {
+    "min": 1,
+    "max": 3,
+    "defaultSelection": "best",
+    "allowedSelections": ["best", "higher", "lower", "average"]
+  },
+  "contextDimensions": { "sex": true },
+  "norms": [
+    {
+      "sex": "male",
+      "ranges": [
+        { "min": 27, "minInclusive": false, "classification": "Super" },
+        { "min": 17, "minInclusive": true, "max": 27, "maxInclusive": true, "classification": "Excellent" },
+        { "min": 6, "minInclusive": true, "max": 16, "maxInclusive": true, "classification": "Good" },
+        { "min": 0, "minInclusive": true, "max": 5, "maxInclusive": true, "classification": "Average" },
+        { "min": -8, "minInclusive": true, "max": -1, "maxInclusive": true, "classification": "Fair" },
+        { "min": -20, "minInclusive": true, "max": -9, "maxInclusive": true, "classification": "Poor" },
+        { "max": -20, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ranges": [
+        { "min": 30, "minInclusive": false, "classification": "Super" },
+        { "min": 21, "minInclusive": true, "max": 30, "maxInclusive": true, "classification": "Excellent" },
+        { "min": 11, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Good" },
+        { "min": 1, "minInclusive": true, "max": 10, "maxInclusive": true, "classification": "Average" },
+        { "min": -7, "minInclusive": true, "max": 0, "maxInclusive": true, "classification": "Fair" },
+        { "min": -15, "minInclusive": true, "max": -8, "maxInclusive": true, "classification": "Poor" },
+        { "max": -15, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    }
+  ],
+  "overlapResolution": "higherRating",
+  "points": {
+    "Super": 6,
+    "Excellent": 5,
+    "Good": 4,
+    "Average": 3,
+    "Fair": 2,
+    "Poor": 1,
+    "Very Poor": 0
+  },
+  "inclusion": { "default": "required" },
+  "sourceReference": "standard.md#31-sit-and-reach",
+  "rulingReferences": ["rulings.md#37-units-and-conversion-display", "rulings.md#38-rounding-and-precision"],
+  "configVersion": "1.0.0"
+}

@@ -1,0 +1,156 @@
+{
+  "id": "squat",
+  "displayName": "Squat Test",
+  "category": "health-related",
+  "description": "Completed squats until unable to continue.",
+  "inputShape": "scalar",
+  "canonicalUnit": "repetitions",
+  "precision": 0,
+  "roundingMode": "none",
+  "performanceDirection": "higher",
+  "contextDimensions": { "sex": true, "age": true },
+  "norms": [
+    {
+      "sex": "male",
+      "ageBand": { "min": 20, "max": 29 },
+      "ranges": [
+        { "min": 34, "minInclusive": false, "classification": "Excellent" },
+        { "min": 33, "minInclusive": true, "max": 34, "maxInclusive": true, "classification": "Good" },
+        { "min": 30, "minInclusive": true, "max": 32, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 27, "minInclusive": true, "max": 29, "maxInclusive": true, "classification": "Average" },
+        { "min": 24, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Poor" },
+        { "max": 21, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 30, "max": 39 },
+      "ranges": [
+        { "min": 32, "minInclusive": false, "classification": "Excellent" },
+        { "min": 30, "minInclusive": true, "max": 32, "maxInclusive": true, "classification": "Good" },
+        { "min": 27, "minInclusive": true, "max": 29, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 24, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Average" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Poor" },
+        { "max": 18, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 40, "max": 49 },
+      "ranges": [
+        { "min": 29, "minInclusive": false, "classification": "Excellent" },
+        { "min": 27, "minInclusive": true, "max": 29, "maxInclusive": true, "classification": "Good" },
+        { "min": 24, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Average" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Poor" },
+        { "max": 15, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 50, "max": 59 },
+      "ranges": [
+        { "min": 26, "minInclusive": false, "classification": "Excellent" },
+        { "min": 24, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Good" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Average" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 12, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Poor" },
+        { "max": 12, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "male",
+      "ageBand": { "min": 60, "max": 200 },
+      "ranges": [
+        { "min": 23, "minInclusive": false, "classification": "Excellent" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Good" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Average" },
+        { "min": 12, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 9, "minInclusive": true, "max": 11, "maxInclusive": true, "classification": "Poor" },
+        { "max": 9, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 20, "max": 29 },
+      "ranges": [
+        { "min": 29, "minInclusive": false, "classification": "Excellent" },
+        { "min": 27, "minInclusive": true, "max": 29, "maxInclusive": true, "classification": "Good" },
+        { "min": 24, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Average" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Poor" },
+        { "max": 15, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 30, "max": 39 },
+      "ranges": [
+        { "min": 26, "minInclusive": false, "classification": "Excellent" },
+        { "min": 24, "minInclusive": true, "max": 26, "maxInclusive": true, "classification": "Good" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Average" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 12, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Poor" },
+        { "max": 12, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 40, "max": 49 },
+      "ranges": [
+        { "min": 23, "minInclusive": false, "classification": "Excellent" },
+        { "min": 21, "minInclusive": true, "max": 23, "maxInclusive": true, "classification": "Good" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Average" },
+        { "min": 12, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 9, "minInclusive": true, "max": 11, "maxInclusive": true, "classification": "Poor" },
+        { "max": 9, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 50, "max": 59 },
+      "ranges": [
+        { "min": 20, "minInclusive": false, "classification": "Excellent" },
+        { "min": 18, "minInclusive": true, "max": 20, "maxInclusive": true, "classification": "Good" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 12, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Average" },
+        { "min": 9, "minInclusive": true, "max": 11, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 6, "minInclusive": true, "max": 8, "maxInclusive": true, "classification": "Poor" },
+        { "max": 6, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    },
+    {
+      "sex": "female",
+      "ageBand": { "min": 60, "max": 200 },
+      "ranges": [
+        { "min": 17, "minInclusive": false, "classification": "Excellent" },
+        { "min": 15, "minInclusive": true, "max": 17, "maxInclusive": true, "classification": "Good" },
+        { "min": 12, "minInclusive": true, "max": 14, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 9, "minInclusive": true, "max": 11, "maxInclusive": true, "classification": "Average" },
+        { "min": 6, "minInclusive": true, "max": 8, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 3, "minInclusive": true, "max": 5, "maxInclusive": true, "classification": "Poor" },
+        { "max": 3, "maxInclusive": false, "classification": "Very Poor" }
+      ]
+    }
+  ],
+  "points": {
+    "Excellent": 6,
+    "Good": 5,
+    "Above Average": 4,
+    "Average": 3,
+    "Below Average": 2,
+    "Poor": 1,
+    "Very Poor": 0
+  },
+  "inclusion": { "default": "required" },
+  "sourceReference": "standard.md#42-squat-test",
+  "configVersion": "1.0.0"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "overall-grading",
+  "displayName": "Overall PFT Rating and Grade Equivalent",
+  "description": "Maps the rounded mean of included activity points to an overall rating, grade range, and grade equivalent.",
+  "roundingMode": "half-up",
+  "scale": [
+    { "roundedPoints": 6, "rating": "Excellent",      "gradeRange": "98-100", "equivalent": 1.00 },
+    { "roundedPoints": 5, "rating": "Very Good",       "gradeRange": "95-97",  "equivalent": 1.25 },
+    { "roundedPoints": 4, "rating": "Above Average",   "gradeRange": "92-94",  "equivalent": 1.50 },
+    { "roundedPoints": 3, "rating": "Average",         "gradeRange": "88-91",  "equivalent": 1.75 },
+    { "roundedPoints": 2, "rating": "Below Average",   "gradeRange": "84-87",  "equivalent": 2.00 },
+    { "roundedPoints": 1, "rating": "Poor",            "gradeRange": "80-83",  "equivalent": 2.25 },
+    { "roundedPoints": 0, "rating": "Very Poor",       "gradeRange": "76-79",  "equivalent": 2.50 }
+  ],
+  "sourceReference": "standard.md (Suggested Grading System — Overall rating)",
+  "rulingReferences": ["rulings.md#56-overall-average-and-grade-equivalent"],
+  "configVersion": "1.0.0"
+}

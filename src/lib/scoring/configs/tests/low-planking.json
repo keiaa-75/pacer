@@ -2,6 +2,7 @@
   "id": "low-planking",
   "displayName": "Low Planking",
   "category": "observation",
+  "description": "Pacer interim procedure. Forearm plank; record time to nearest whole second. Ungraded observation only.",
   "inputShape": "scalar",
   "canonicalUnit": "s",
   "precision": 0,
@@ -11,7 +12,7 @@
   "norms": [],
   "points": {},
   "inclusion": { "default": "ungraded" },
-  "sourceReference": "standard.md (Suggested PFT administration schedules)",
+  "sourceReference": "standard.md (CSPEAR Day 1 schedule only — no protocol in source)",
   "rulingReferences": ["rulings.md#47-low-planking"],
   "configVersion": "1.0.0"
 }

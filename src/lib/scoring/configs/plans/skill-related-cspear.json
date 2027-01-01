@@ -1,0 +1,15 @@
+{
+  "id": "skill-related-cspear",
+  "displayName": "Skill-Related Fitness Battery (Day 2) — CSPEAR Students",
+  "description": "Required for CSPEAR students. All five skill tests are part of the expected graded battery.",
+  "activities": [
+    { "testId": "beep-test", "inclusion": "required" },
+    { "testId": "sprint", "inclusion": "required" },
+    { "testId": "t-test", "inclusion": "required" },
+    { "testId": "vertical-jump", "inclusion": "required" },
+    { "testId": "medicine-ball", "inclusion": "required" }
+  ],
+  "sourceReference": "standard.md (CSPEAR students schedule)",
+  "rulingReferences": ["rulings.md#52-skill-related-activities"],
+  "configVersion": "1.0.0"
+}

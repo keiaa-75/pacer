@@ -2,6 +2,7 @@
   "id": "zipper",
   "displayName": "Zipper Test",
   "category": "health-related",
+  "description": "Signed cm distance between middle fingertips. Positive = overlap, negative = gap, zero = touching.",
   "inputShape": "paired",
   "canonicalUnit": "cm",
   "precision": 1,
@@ -26,7 +27,12 @@
     }
   ],
   "points": {
-    "Excellent": 5, "Very Good": 4, "Good": 3, "Fair": 2, "Needs Improvement": 1, "Poor": 0
+    "Excellent": 5,
+    "Very Good": 4,
+    "Good": 3,
+    "Fair": 2,
+    "Needs Improvement": 1,
+    "Poor": 0
   },
   "inclusion": { "default": "required" },
   "sourceReference": "standard.md#33-zipper-test",

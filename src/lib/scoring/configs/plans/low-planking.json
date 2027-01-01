@@ -1,0 +1,11 @@
+{
+  "id": "low-planking-observation",
+  "displayName": "Low Planking Observation",
+  "description": "Recorded for CSPEAR students where administered. Never contributes to grade or denominator.",
+  "activities": [
+    { "testId": "low-planking", "inclusion": "ungraded" }
+  ],
+  "sourceReference": "standard.md (CSPEAR Day 1 schedule)",
+  "rulingReferences": ["rulings.md#47-low-planking", "rulings.md#53-low-planking"],
+  "configVersion": "1.0.0"
+}
