@@ -1,0 +1,17 @@
+{
+  "id": "low-planking",
+  "displayName": "Low Planking",
+  "category": "observation",
+  "inputShape": "scalar",
+  "canonicalUnit": "s",
+  "precision": 0,
+  "roundingMode": "none",
+  "performanceDirection": "higher",
+  "contextDimensions": {},
+  "norms": [],
+  "points": {},
+  "inclusion": { "default": "ungraded" },
+  "sourceReference": "standard.md (Suggested PFT administration schedules)",
+  "rulingReferences": ["rulings.md#47-low-planking"],
+  "configVersion": "1.0.0"
+}

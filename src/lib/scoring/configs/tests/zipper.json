@@ -1,0 +1,35 @@
+{
+  "id": "zipper",
+  "displayName": "Zipper Test",
+  "category": "health-related",
+  "inputShape": "paired",
+  "canonicalUnit": "cm",
+  "precision": 1,
+  "roundingMode": "none",
+  "performanceDirection": "higher",
+  "compositeAggregation": {
+    "dimensions": ["left", "right"],
+    "defaultMode": "higher",
+    "allowedModes": ["higher", "lower", "average"]
+  },
+  "contextDimensions": {},
+  "norms": [
+    {
+      "ranges": [
+        { "min": 6.0, "minInclusive": true, "classification": "Excellent" },
+        { "min": 4.0, "minInclusive": true, "max": 5.9, "maxInclusive": true, "classification": "Very Good" },
+        { "min": 2.0, "minInclusive": true, "max": 3.9, "maxInclusive": true, "classification": "Good" },
+        { "min": 0.1, "minInclusive": true, "max": 1.9, "maxInclusive": true, "classification": "Fair" },
+        { "min": 0.0, "minInclusive": true, "max": 0.0, "maxInclusive": true, "classification": "Needs Improvement" },
+        { "max": -0.1, "maxInclusive": true, "classification": "Poor" }
+      ]
+    }
+  ],
+  "points": {
+    "Excellent": 5, "Very Good": 4, "Good": 3, "Fair": 2, "Needs Improvement": 1, "Poor": 0
+  },
+  "inclusion": { "default": "required" },
+  "sourceReference": "standard.md#33-zipper-test",
+  "rulingReferences": ["rulings.md#45-zipper-test-left-and-right-results"],
+  "configVersion": "1.0.0"
+}

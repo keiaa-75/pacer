@@ -1,0 +1,37 @@
+{
+  "id": "step-test",
+  "displayName": "3-Minute Step Test",
+  "category": "health-related",
+  "inputShape": "scalar",
+  "canonicalUnit": "bpm",
+  "precision": 0,
+  "roundingMode": "none",
+  "performanceDirection": "lower",
+  "auxiliaryInputs": [
+    { "id": "beforeTestPulse", "displayName": "Before-test pulse", "unit": "bpm", "usedForScoring": false }
+  ],
+  "contextDimensions": { "sex": true, "age": true },
+  "norms": [
+    {
+      "sex": "female",
+      "ageBand": { "min": 36, "max": 45 },
+      "ranges": [
+        { "max": 89, "maxInclusive": false, "classification": "Excellent" },
+        { "min": 90, "minInclusive": true, "max": 102, "maxInclusive": true, "classification": "Good" },
+        { "min": 103, "minInclusive": true, "max": 110, "maxInclusive": true, "classification": "Above Average" },
+        { "min": 111, "minInclusive": true, "max": 118, "maxInclusive": true, "classification": "Average" },
+        { "min": 119, "minInclusive": true, "max": 128, "maxInclusive": true, "classification": "Below Average" },
+        { "min": 129, "minInclusive": true, "max": 140, "maxInclusive": true, "classification": "Poor" },
+        { "min": 140, "minInclusive": false, "classification": "Very Poor" }
+      ]
+    }
+  ],
+  "points": {
+    "Excellent": 6, "Very Good": 5, "Above Average": 4, "Average": 3, 
+    "Below Average": 2, "Poor": 1, "Very Poor": 0
+  },
+  "inclusion": { "default": "required" },
+  "sourceReference": "standard.md#21-3-minute-step-test",
+  "rulingReferences": ["rulings.md#31-step-test"],
+  "configVersion": "1.0.0"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "bmi",
+  "displayName": "BMI (Body Mass Index)",
+  "category": "health-related",
+  "inputShape": "derived",
+  "canonicalUnit": "kg/m²",
+  "precision": 1,
+  "roundingMode": "half-up",
+  "performanceDirection": "none",
+  "contextDimensions": {},
+  "norms": [
+    {
+      "ranges": [
+        { "max": 18.5, "maxInclusive": false, "classification": "Underweight" },
+        { "min": 18.5, "minInclusive": true, "max": 24.9, "maxInclusive": true, "classification": "Normal" },
+        { "min": 25.0, "minInclusive": true, "max": 29.9, "maxInclusive": true, "classification": "Overweight" },
+        { "min": 30.0, "minInclusive": true, "classification": "Obese" }
+      ]
+    }
+  ],
+  "points": {
+    "Obese": 0,
+    "Overweight": 2,
+    "Normal": 5,
+    "Underweight": 1
+  },
+  "inclusion": { "default": "required" },
+  "sourceReference": "standard.md#11-bmi-body-mass-index",
+  "configVersion": "1.0.0"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "sprint",
+  "displayName": "40-Meter Sprint",
+  "category": "skill-related",
+  "inputShape": "repeated-attempts",
+  "canonicalUnit": "s",
+  "precision": 2,
+  "roundingMode": "none",
+  "performanceDirection": "lower",
+  "attempts": {
+    "min": 1,
+    "max": 3,
+    "defaultSelection": "best",
+    "allowedSelections": ["best", "higher", "lower", "average"]
+  },
+  "contextDimensions": {},
+  "norms": [
+    {
+      "ranges": [
+        { "max": 5.84, "maxInclusive": true, "classification": "Fastest" },
+        { "min": 5.84, "minInclusive": false, "max": 7.90, "maxInclusive": true, "classification": "Average" },
+        { "min": 7.90, "minInclusive": false, "max": 9.04, "maxInclusive": true, "classification": "Slowest" },
+        { "min": 9.04, "minInclusive": false, "classification": "SlowerThan904" }
+      ]
+    }
+  ],
+  "points": {
+    "Fastest": 5,
+    "Average": 3,
+    "Slowest": 1,
+    "SlowerThan904": 0
+  },
+  "inclusion": { "default": "optional" },
+  "sourceReference": "standard.md#2-40-meter-sprint-test",
+  "rulingReferences": ["rulings.md#43-40-meter-sprint"],
+  "configVersion": "1.0.0"
+}
