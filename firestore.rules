@@ -6,6 +6,10 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isCvsuEmail() {
+      return request.auth.token.email.matches('.*@cvsu\\.edu\\.ph$');
+    }
+
     function isAdmin() {
       return isAuthenticated()
         && request.auth.token.email == 'w.keiaa.nim@gmail.com'
@@ -79,6 +83,7 @@ service cloud.firestore {
         || (data.role == 'instructor' && !(data.studentId is string))
       )
       && (!(data.sectionId is string) || isAdmin());
+      && (isAdmin() || (data.role == 'student' && isCvsuEmail()))
     }
 
     function isValidUserUpdate(newData, oldData) {
