@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacer Wireframes — Index</title>
+  <link rel="stylesheet" href="wireframes.css" />
+  <style>
+    body { padding: 40px 24px; max-width: 900px; margin: 0 auto; }
+    h1 { font-size: 28px; margin-bottom: 8px; }
+    .subtitle { color: #6b7280; margin-bottom: 32px; }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .flow-card {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 20px;
+      background: #fff;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .flow-card:hover {
+      border-color: #2563eb;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.1);
+    }
+    .flow-card h2 { font-size: 18px; margin: 0 0 8px; color: #2563eb; }
+    .flow-card p { font-size: 14px; color: #6b7280; margin: 0 0 12px; }
+    .flow-card ul { font-size: 13px; margin: 0; padding-left: 18px; color: #374151; }
+    .legend {
+      margin-top: 40px;
+      padding: 16px;
+      background: #f9fafb;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <h1>Pacer — Wireframes</h1>
+  <p class="subtitle">
+    Mid-fidelity HTML wireframes for the Pacer application. Each flow file contains a
+    breakpoint switcher (Mobile / Tablet / Desktop / Auto) and a sidebar to navigate between screens.
+  </p>
+
+  <div class="flow-grid">
+    <a class="flow-card" href="onboarding.html">
+      <h2>1. Onboarding</h2>
+      <p>First-run experience for students and instructors.</p>
+      <ul>
+        <li>Google Sign-In</li>
+        <li>Profile completion + consent</li>
+        <li>Join via invite code</li>
+        <li>Empty dashboard (both roles)</li>
+      </ul>
+    </a>
+
+    <a class="flow-card" href="student.html">
+      <h2>2. Student</h2>
+      <p>Core student workflows.</p>
+      <ul>
+        <li>Dashboard with current session</li>
+        <li>Session overview + activity list</li>
+        <li>Test entry (generic + Push-Up with variation)</li>
+        <li>Results history</li>
+        <li>Section-mates + peer flagging</li>
+        <li>Exemption request</li>
+        <li>Alerts tab</li>
+      </ul>
+    </a>
+
+    <a class="flow-card" href="instructor.html">
+      <h2>3. Instructor</h2>
+      <p>Instructor management and review workflows.</p>
+      <ul>
+        <li>Dashboard with sections overview</li>
+        <li>Section detail + roster</li>
+        <li>Session creation + review queue</li>
+        <li>Approve / reject single result</li>
+        <li>Exemption decisions</li>
+        <li>Invite code management</li>
+        <li>Excel/CSV export</li>
+      </ul>
+    </a>
+
+    <a class="flow-card" href="shared.html">
+      <h2>4. Shared</h2>
+      <p>Screens accessible by both roles.</p>
+      <ul>
+        <li>Profile view</li>
+        <li>PDF export preview (single student)</li>
+      </ul>
+    </a>
+  </div>
+
+  <div class="legend">
+    <strong>How to use:</strong> Open any flow file in a browser. Use the top toolbar to switch
+    between Mobile (375px), Tablet (768px), Desktop (1280px), and Auto (full width). Use the
+    left sidebar to navigate between screens within the flow. All data shown is realistic sample
+    data — no real student information is represented.
+  </div>
+</body>
+</html>

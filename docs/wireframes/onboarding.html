@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacer Wireframes — Onboarding</title>
+  <link rel="stylesheet" href="wireframes.css" />
+</head>
+<body>
+
+  <!-- Breakpoint switcher -->
+  <div class="breakpoint-bar">
+    <span class="breakpoint-bar__label">Viewport:</span>
+    <button data-set-breakpoint="mobile">Mobile (375)</button>
+    <button data-set-breakpoint="tablet">Tablet (768)</button>
+    <button data-set-breakpoint="desktop">Desktop (1280)</button>
+    <button data-set-breakpoint="auto" class="active">Auto</button>
+    <span style="margin-left: auto;"><a href="index.html" style="color: #93c5fd;">← Back to index</a></span>
+  </div>
+
+  <div class="page">
+    <!-- Screen navigation -->
+    <nav class="screen-nav">
+      <h3>Onboarding</h3>
+      <button data-screen="login" class="active">Login</button>
+      <button data-screen="profile">Profile + Consent</button>
+      <button data-screen="join">Join via Code</button>
+      <button data-screen="student-empty">Student Dashboard (empty)</button>
+      <button data-screen="instructor-empty">Instructor Dashboard (empty)</button>
+    </nav>
+
+    <!-- Frame area -->
+    <div class="frame-area">
+      <div class="frame" data-breakpoint="auto">
+
+        <!-- Screen: Login -->
+        <section class="screen" id="login">
+          <div style="max-width: 360px; margin: 60px auto; text-align: center;">
+            <div style="font-size: 32px; font-weight: 700; color: #2563eb; margin-bottom: 8px;">Pacer</div>
+            <p class="muted" style="margin-bottom: 32px;">Physical Fitness Test Management</p>
+
+            <div class="card" style="text-align: left;">
+              <h3 style="margin-bottom: 16px;">Sign in to continue</h3>
+              <p class="small muted" style="margin-bottom: 16px;">
+                Use your <strong>@cvsu.edu.ph</strong> Google account.
+              </p>
+              <button class="btn btn-primary btn-block">
+                🔐 Continue with Google
+              </button>
+              <p class="small muted" style="margin-top: 16px;">
+                By signing in, you agree to the <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen: Profile + Consent -->
+        <section class="screen hidden" id="profile">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Complete your profile</span>
+          </div>
+          <div style="padding: 24px; max-width: 520px; margin: 0 auto;">
+            <h1>Set up your profile</h1>
+            <p class="muted">This information is used to match you to the correct scoring norms.</p>
+
+            <form class="stack" style="margin-top: 24px;">
+              <div class="form-group">
+                <label class="form-label">Student ID</label>
+                <input class="form-input" value="2023-01234" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input class="form-input" value="Juan Dela Cruz" />
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label">Sex</label>
+                  <select class="form-select">
+                    <option selected>Male</option>
+                    <option>Female</option>
+                  </select>
+                  <p class="form-hint">Immutable after save. Contact admin to correct.</p>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Date of Birth</label>
+                  <input class="form-input" type="date" value="2007-03-15" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Program</label>
+                <select class="form-select">
+                  <option selected>BS Computer Science</option>
+                  <option>BS Information Technology</option>
+                  <option>BS Mathematics</option>
+                  <option>BS Biology</option>
+                </select>
+              </div>
+
+              <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+                <div class="checkbox-row">
+                  <input type="checkbox" id="consent" checked />
+                  <label for="consent">
+                    <strong>I consent to the collection and processing of my personal and fitness data</strong>
+                    as described in the <a href="#">Privacy Policy</a>. I understand that if I am under 18,
+                    this consent is given with the acknowledgment of my parent or guardian.
+                  </label>
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" type="button">Save and continue</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Screen: Join via Code -->
+        <section class="screen hidden" id="join">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">juan@cvsu.edu.ph</span>
+          </div>
+          <div style="padding: 24px; max-width: 480px; margin: 0 auto;">
+            <h1>Join a section</h1>
+            <p class="muted">Enter the code your instructor shared with you.</p>
+
+            <div class="card" style="margin-top: 24px;">
+              <div class="form-group">
+                <label class="form-label">Invite code</label>
+                <input class="form-input" value="FITT1-A27" style="font-family: var(--font-mono); letter-spacing: 0.1em; text-align: center; font-size: 18px;" />
+                <p class="form-hint">Codes are shared by your instructor via Messenger, email, or in person.</p>
+              </div>
+              <button class="btn btn-primary btn-block">Join section</button>
+            </div>
+
+            <div class="card" style="margin-top: 16px; background: #fef3c7; border-color: #fde68a;">
+              <p class="small" style="margin: 0; color: #92400e;">
+                <strong>Don't have a code?</strong> Ask your PE instructor for your section's invite code.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Screen: Student Dashboard (empty) -->
+        <section class="screen hidden" id="student-empty">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Juan Dela Cruz</span>
+          </div>
+          <div style="padding: 24px; text-align: center;">
+            <div style="font-size: 48px; margin-bottom: 16px;">👋</div>
+            <h1>Welcome, Juan!</h1>
+            <p class="muted">You're all set. Ask your instructor for your section's invite code to get started.</p>
+            <button class="btn btn-primary" style="margin-top: 16px;">Enter invite code</button>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#" class="active">🏠 Home</a>
+            <a href="#">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Screen: Instructor Dashboard (empty) -->
+        <section class="screen hidden" id="instructor-empty">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Prof. Mendoza</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#" class="active">📊 Dashboard</a>
+              <a href="#">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Your sections</h1>
+              <p class="muted">You haven't created any sections yet.</p>
+              <button class="btn btn-primary" style="margin-top: 16px;">+ Create a section</button>
+
+              <div class="card" style="margin-top: 24px; background: #eff6ff; border-color: #bfdbfe;">
+                <p class="small" style="margin: 0;">
+                  <strong>Invite other instructors:</strong> Generate an invite code from a section's
+                  settings to let another instructor join Pacer.
+                </p>
+              </div>
+            </main>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Breakpoint switcher
+    document.querySelectorAll('[data-set-breakpoint]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.frame').dataset.breakpoint = btn.dataset.setBreakpoint;
+        document.querySelectorAll('[data-set-breakpoint]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    // Screen switcher
+    document.querySelectorAll('[data-screen]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        document.getElementById(btn.dataset.screen).classList.remove('hidden');
+        document.querySelectorAll('[data-screen]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacer Wireframes — Student</title>
+  <link rel="stylesheet" href="wireframes.css" />
+</head>
+<body>
+
+  <div class="breakpoint-bar">
+    <span class="breakpoint-bar__label">Viewport:</span>
+    <button data-set-breakpoint="mobile">Mobile (375)</button>
+    <button data-set-breakpoint="tablet">Tablet (768)</button>
+    <button data-set-breakpoint="desktop">Desktop (1280)</button>
+    <button data-set-breakpoint="auto" class="active">Auto</button>
+    <span style="margin-left: auto;"><a href="index.html" style="color: #93c5fd;">← Back to index</a></span>
+  </div>
+
+  <div class="page">
+    <nav class="screen-nav">
+      <h3>Student Flow</h3>
+      <button data-screen="dashboard" class="active">Dashboard</button>
+      <button data-screen="session">Session Overview</button>
+      <button data-screen="entry-generic">Test Entry (generic)</button>
+      <button data-screen="entry-pushup">Test Entry (Push-Up)</button>
+      <button data-screen="exemption">Exemption Request</button>
+      <button data-screen="results">Results History</button>
+      <button data-screen="section">Section-mates</button>
+      <button data-screen="flag">Flag a Result</button>
+      <button data-screen="alerts">Alerts Tab</button>
+      <button data-screen="sync-pending">Sync: Pending</button>
+      <button data-screen="sync-synced">Sync: Synced</button>
+    </nav>
+
+    <div class="frame-area">
+      <div class="frame" data-breakpoint="auto">
+
+        <!-- Dashboard -->
+        <section class="screen" id="dashboard">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Juan Dela Cruz · FITT 1 - Section A</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Hi, Juan 👋</h1>
+            <p class="muted">You have an active session.</p>
+
+            <div class="card" style="margin-top: 16px; border-left: 4px solid #2563eb;">
+              <div class="row-between">
+                <div>
+                  <div class="card-title">Health-Related Day 1</div>
+                  <div class="small muted">Jan 15, 2027 · Prof. Mendoza</div>
+                </div>
+                <span class="badge badge-active">Active</span>
+              </div>
+              <div style="margin-top: 12px; font-size: 13px;">
+                <strong>5 of 8</strong> activities entered · 1 flagged · 2 pending your entry
+              </div>
+              <button class="btn btn-primary btn-sm" style="margin-top: 12px;">Continue session →</button>
+            </div>
+
+            <h2 style="margin-top: 24px;">Recent results</h2>
+            <div class="result-card">
+              <div class="result-card__header">
+                <span class="result-card__test">BMI</span>
+                <span class="badge badge-approved">Approved</span>
+              </div>
+              <div class="result-card__row">
+                <div>
+                  <div class="result-card__label">Value</div>
+                  <div class="result-card__value">22.9</div>
+                </div>
+                <div>
+                  <div class="result-card__label">Classification</div>
+                  <div class="result-card__value">Normal</div>
+                </div>
+                <div>
+                  <div class="result-card__label">Points</div>
+                  <div class="result-card__value">5</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <div class="result-card__header">
+                <span class="result-card__test">3-Minute Step Test</span>
+                <span class="badge badge-approved">Approved</span>
+              </div>
+              <div class="result-card__row">
+                <div>
+                  <div class="result-card__label">Value</div>
+                  <div class="result-card__value">95 bpm</div>
+                </div>
+                <div>
+                  <div class="result-card__label">Classification</div>
+                  <div class="result-card__value">Good</div>
+                </div>
+                <div>
+                  <div class="result-card__label">Points</div>
+                  <div class="result-card__value">5</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#" class="active">🏠 Home</a>
+            <a href="#">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Session Overview -->
+        <section class="screen hidden" id="session">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Health-Related Day 1</span>
+          </div>
+          <div style="padding: 20px;">
+            <div class="row-between" style="margin-bottom: 16px;">
+              <div>
+                <h1 style="margin: 0;">Health-Related Day 1</h1>
+                <p class="muted" style="margin: 4px 0 0;">Jan 15, 2027 · Prof. Ricardo Mendoza</p>
+              </div>
+              <span class="badge badge-active">Active</span>
+            </div>
+
+            <div class="grade-summary" style="margin-bottom: 20px;">
+              <div class="small muted">Projected overall grade (5 of 8 entered)</div>
+              <div class="grade-summary__rating">Above Average</div>
+              <div class="grade-summary__range">92–94 · Equivalent 1.50</div>
+            </div>
+
+            <h3 style="margin-bottom: 8px;">Activities</h3>
+            <ul class="activity-list">
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">BMI</div>
+                  <div class="activity-item__meta">22.9 · Normal · 5 pts</div>
+                </div>
+                <span class="badge badge-approved">Approved</span>
+              </li>
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">3-Minute Step Test</div>
+                  <div class="activity-item__meta">95 bpm · Good · 5 pts</div>
+                </div>
+                <span class="badge badge-approved">Approved</span>
+              </li>
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Sit and Reach</div>
+                  <div class="activity-item__meta">+15 cm · Good · 4 pts</div>
+                </div>
+                <span class="badge badge-approved">Approved</span>
+              </li>
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Back Extension</div>
+                  <div class="activity-item__meta">25 cm · Good · 4 pts</div>
+                </div>
+                <span class="badge badge-flagged">Flagged</span>
+              </li>
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Zipper Test</div>
+                  <div class="activity-item__meta">L +3.0, R +2.5 · Good · 3 pts</div>
+                </div>
+                <span class="badge badge-approved">Approved</span>
+              </li>
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Push-Up</div>
+                  <div class="activity-item__meta">30 reps · Above Average · 4 pts</div>
+                </div>
+                <span class="badge badge-approved">Approved</span>
+              </li>
+              <li class="activity-item" style="background: #f9fafb;">
+                <div>
+                  <div class="activity-item__name">Sit-Up</div>
+                  <div class="activity-item__meta">Not yet entered</div>
+                </div>
+                <button class="btn btn-primary btn-sm">Enter →</button>
+              </li>
+              <li class="activity-item" style="background: #f9fafb;">
+                <div>
+                  <div class="activity-item__name">Squat</div>
+                  <div class="activity-item__meta">Not yet entered</div>
+                </div>
+                <button class="btn btn-primary btn-sm">Enter →</button>
+              </li>
+            </ul>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#" class="active">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Test Entry (generic) -->
+        <section class="screen hidden" id="entry-generic">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Sit-Up</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Sit-Up</h1>
+            <p class="muted">Complete as many valid repetitions as you can in 60 seconds.</p>
+
+            <div class="card">
+              <div class="form-group">
+                <label class="form-label">Repetitions completed</label>
+                <input class="form-input" type="number" value="35" style="font-size: 20px; text-align: center;" />
+                <p class="form-hint">Whole repetitions only. Your partner should confirm the count.</p>
+              </div>
+
+              <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px; margin-top: 16px;">
+                <div class="small" style="color: #166534;">
+                  <strong>Preview:</strong> 35 reps → <strong>Average</strong> · 3 points
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" style="margin-top: 16px;">Save result</button>
+            </div>
+
+            <p class="small muted" style="margin-top: 16px;">
+              Saved results are marked as <strong>pending</strong> until your instructor reviews them.
+            </p>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#" class="active">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Test Entry (Push-Up with variation) -->
+        <section class="screen hidden" id="entry-pushup">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Push-Up</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Push-Up</h1>
+            <p class="muted">Perform as many push-ups as you can with correct form.</p>
+
+            <div class="card">
+              <div class="form-group">
+                <label class="form-label">Variation performed</label>
+                <div class="grid-2">
+                  <label class="card" style="cursor: pointer; margin: 0; border-color: #2563eb; background: #eff6ff;">
+                    <input type="radio" name="variation" checked style="margin-right: 8px;" />
+                    <strong>Standard</strong>
+                    <div class="small muted">Hands and toes on the floor</div>
+                  </label>
+                  <label class="card" style="cursor: pointer; margin: 0;">
+                    <input type="radio" name="variation" style="margin-right: 8px;" />
+                    <strong>Modified</strong>
+                    <div class="small muted">From the knees (women only)</div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Repetitions completed</label>
+                <input class="form-input" type="number" value="30" style="font-size: 20px; text-align: center;" />
+              </div>
+
+              <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px;">
+                <div class="small" style="color: #166534;">
+                  <strong>Preview:</strong> 30 reps (standard, male 20–29) → <strong>Above Average</strong> · 4 points
+                </div>
+              </div>
+
+              <button class="btn btn-primary btn-block" style="margin-top: 16px;">Save result</button>
+            </div>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#" class="active">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Exemption Request -->
+        <section class="screen hidden" id="exemption">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Request Exemption</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Request exemption</h1>
+            <p class="muted">Submit a request to your instructor. Must be done before the session is marked complete.</p>
+
+            <div class="card">
+              <div class="form-group">
+                <label class="form-label">Test</label>
+                <select class="form-select">
+                  <option>Back Extension</option>
+                  <option>Sit-Up</option>
+                  <option>Squat</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Reason</label>
+                <textarea class="form-textarea" rows="4" placeholder="e.g., Lower back injury, medical clearance pending...">Recent lower back strain. Medical clearance from the university clinic pending. Expected to resume in 2 weeks.</textarea>
+              </div>
+              <button class="btn btn-primary btn-block">Submit request</button>
+            </div>
+
+            <p class="small muted" style="margin-top: 16px;">
+              Your instructor will review this request. If approved, this test will be excluded from your grade calculation.
+            </p>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#" class="active">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Results History -->
+        <section class="screen hidden" id="results">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">My Results</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Results History</h1>
+
+            <div class="card" style="margin-bottom: 16px; background: #f9fafb;">
+              <div class="row-between">
+                <div>
+                  <strong>Health-Related Day 1</strong>
+                  <div class="small muted">Jan 15, 2027 · Pre-test</div>
+                </div>
+                <div style="text-align: right;">
+                  <div class="grade-summary__rating" style="font-size: 18px; margin: 0;">Above Average</div>
+                  <div class="small muted">92–94 · 1.50</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <div class="result-card__header">
+                <span class="result-card__test">BMI</span>
+                <span class="badge badge-approved">Approved</span>
+              </div>
+              <div class="result-card__row">
+                <div><div class="result-card__label">Value</div><div class="result-card__value">22.9</div></div>
+                <div><div class="result-card__label">Classification</div><div class="result-card__value">Normal</div></div>
+                <div><div class="result-card__label">Points</div><div class="result-card__value">5</div></div>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <div class="result-card__header">
+                <span class="result-card__test">Sit and Reach</span>
+                <span class="badge badge-approved">Approved</span>
+              </div>
+              <div class="result-card__row">
+                <div><div class="result-card__label">Value</div><div class="result-card__value">+15 cm</div></div>
+                <div><div class="result-card__label">Classification</div><div class="result-card__value">Good</div></div>
+                <div><div class="result-card__label">Points</div><div class="result-card__value">4</div></div>
+              </div>
+            </div>
+
+            <div class="result-card">
+              <div class="result-card__header">
+                <span class="result-card__test">Push-Up</span>
+                <span class="badge badge-approved">Approved</span>
+              </div>
+              <div class="result-card__row">
+                <div><div class="result-card__label">Value</div><div class="result-card__value">30 reps</div></div>
+                <div><div class="result-card__label">Classification</div><div class="result-card__value">Above Average</div></div>
+                <div><div class="result-card__label">Points</div><div class="result-card__value">4</div></div>
+              </div>
+              <div class="small muted" style="margin-top: 8px;">Variation: Standard</div>
+            </div>
+
+            <button class="btn btn-secondary btn-block" style="margin-top: 16px;">📄 Export as PDF</button>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#">📋 Sessions</a>
+            <a href="#" class="active">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Section-mates -->
+        <section class="screen hidden" id="section">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">FITT 1 - Section A</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Your Section</h1>
+            <p class="muted">FITT 1 - Section A · BS Computer Science · 32 students</p>
+
+            <div class="card">
+              <div class="row-between" style="margin-bottom: 8px;">
+                <strong>Maria Santos</strong>
+                <span class="small muted">2023-05678</span>
+              </div>
+              <div class="small muted" style="margin-bottom: 12px;">Female · 19 · Latest: Above Average (92–94)</div>
+              <button class="btn btn-secondary btn-sm">View results</button>
+            </div>
+
+            <div class="card">
+              <div class="row-between" style="margin-bottom: 8px;">
+                <strong>Carlos Reyes</strong>
+                <span class="small muted">2022-09012</span>
+              </div>
+              <div class="small muted" style="margin-bottom: 12px;">Male · 22 · Latest: Average (88–91)</div>
+              <button class="btn btn-secondary btn-sm">View results</button>
+            </div>
+
+            <div class="card">
+              <div class="row-between" style="margin-bottom: 8px;">
+                <strong>Ana Lopez</strong>
+                <span class="small muted">2023-03456</span>
+              </div>
+              <div class="small muted" style="margin-bottom: 12px;">Female · 21 · Latest: Very Good (95–97)</div>
+              <button class="btn btn-secondary btn-sm">View results</button>
+            </div>
+
+            <p class="small muted" style="margin-top: 16px;">
+              You can view section-mates' approved results. If you believe a result is incorrect, you can flag it for instructor review.
+            </p>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#" class="active">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Flag a Result -->
+        <section class="screen hidden" id="flag">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Flag Result</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Flag a result</h1>
+
+            <div class="card" style="background: #fef3c7; border-color: #fde68a;">
+              <div class="small" style="color: #92400e;">
+                <strong>About:</strong> Carlos Reyes · Squat · 28 reps · Excellent · 6 pts<br/>
+                <strong>Session:</strong> Health-Related Day 1 · Jan 15, 2027
+              </div>
+            </div>
+
+            <div class="card" style="margin-top: 16px;">
+              <div class="form-group">
+                <label class="form-label">Why are you flagging this result?</label>
+                <textarea class="form-textarea" rows="4" placeholder="Describe what seems incorrect...">I was Carlos's partner for the Squat test. He completed 18 reps, not 28. The entered value appears to be incorrect.</textarea>
+              </div>
+              <button class="btn btn-danger btn-block">Submit flag</button>
+            </div>
+
+            <p class="small muted" style="margin-top: 16px;">
+              Your instructor will review this flag. False flags may be subject to disciplinary action.
+            </p>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#" class="active">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Alerts Tab -->
+        <section class="screen hidden" id="alerts">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Alerts</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Alerts</h1>
+
+            <div class="card" style="border-left: 4px solid #16a34a;">
+              <div class="row-between" style="margin-bottom: 4px;">
+                <strong>Result approved</strong>
+                <span class="small muted">2h ago</span>
+              </div>
+              <div class="small">Your <strong>Sit and Reach</strong> result was approved by Prof. Mendoza.</div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #dc2626;">
+              <div class="row-between" style="margin-bottom: 4px;">
+                <strong>Result rejected — please re-enter</strong>
+                <span class="small muted">1d ago</span>
+              </div>
+              <div class="small">Your <strong>Back Extension</strong> result was rejected. Reason: "Value seems too high for recorded attempt. Please retest with partner confirmation."</div>
+              <button class="btn btn-primary btn-sm" style="margin-top: 8px;">Re-enter result →</button>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #2563eb;">
+              <div class="row-between" style="margin-bottom: 4px;">
+                <strong>Exemption approved</strong>
+                <span class="small muted">3d ago</span>
+              </div>
+              <div class="small">Your exemption request for <strong>Low Planking</strong> was approved. This test is excluded from your grade.</div>
+            </div>
+
+            <div class="card" style="border-left: 4px solid #d97706;">
+              <div class="row-between" style="margin-bottom: 4px;">
+                <strong>Result flagged by section-mate</strong>
+                <span class="small muted">5d ago</span>
+              </div>
+              <div class="small">Maria Santos flagged your <strong>Push-Up</strong> result. Your instructor is reviewing.</div>
+            </div>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#" class="active">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Sync: Pending -->
+        <section class="screen hidden" id="sync-pending">
+          <div class="toast toast-pending">⏳ Pending sync — 2 results saved locally</div>
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Offline mode</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Health-Related Day 1</h1>
+            <div class="card" style="background: #fef3c7; border-color: #fde68a;">
+              <div class="small" style="color: #92400e;">
+                <strong>You're offline.</strong> Results you save will be stored on this device and synced when you reconnect.
+              </div>
+            </div>
+            <ul class="activity-list" style="margin-top: 16px;">
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Sit-Up</div>
+                  <div class="activity-item__meta">35 reps · Saved locally</div>
+                </div>
+                <span class="badge badge-pending">Pending</span>
+              </li>
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Squat</div>
+                  <div class="activity-item__meta">28 reps · Saved locally</div>
+                </div>
+                <span class="badge badge-pending">Pending</span>
+              </li>
+            </ul>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#" class="active">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+        <!-- Sync: Synced -->
+        <section class="screen hidden" id="sync-synced">
+          <div class="toast toast-synced">✓ All results synced</div>
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Juan Dela Cruz</span>
+          </div>
+          <div style="padding: 20px;">
+            <h1>Health-Related Day 1</h1>
+            <ul class="activity-list">
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Sit-Up</div>
+                  <div class="activity-item__meta">35 reps · Average · 3 pts</div>
+                </div>
+                <span class="badge badge-pending">Pending review</span>
+              </li>
+              <li class="activity-item">
+                <div>
+                  <div class="activity-item__name">Squat</div>
+                  <div class="activity-item__meta">28 reps · Average · 3 pts</div>
+                </div>
+                <span class="badge badge-pending">Pending review</span>
+              </li>
+            </ul>
+          </div>
+          <nav class="bottom-nav">
+            <a href="#">🏠 Home</a>
+            <a href="#" class="active">📋 Sessions</a>
+            <a href="#">📊 Results</a>
+            <a href="#">👥 Section</a>
+            <a href="#">🔔 Alerts</a>
+          </nav>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-set-breakpoint]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.frame').dataset.breakpoint = btn.dataset.setBreakpoint;
+        document.querySelectorAll('[data-set-breakpoint]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('[data-screen]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        document.getElementById(btn.dataset.screen).classList.remove('hidden');
+        document.querySelectorAll('[data-screen]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

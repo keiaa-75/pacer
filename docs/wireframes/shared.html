@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacer Wireframes — Shared</title>
+  <link rel="stylesheet" href="wireframes.css" />
+</head>
+<body>
+
+  <div class="breakpoint-bar">
+    <span class="breakpoint-bar__label">Viewport:</span>
+    <button data-set-breakpoint="mobile">Mobile (375)</button>
+    <button data-set-breakpoint="tablet">Tablet (768)</button>
+    <button data-set-breakpoint="desktop">Desktop (1280)</button>
+    <button data-set-breakpoint="auto" class="active">Auto</button>
+    <span style="margin-left: auto;"><a href="index.html" style="color: #93c5fd;">← Back to index</a></span>
+  </div>
+
+  <div class="page">
+    <nav class="screen-nav">
+      <h3>Shared Screens</h3>
+      <button data-screen="profile" class="active">Profile View</button>
+      <button data-screen="pdf">PDF Export Preview</button>
+    </nav>
+
+    <div class="frame-area">
+      <div class="frame" data-breakpoint="auto">
+
+        <!-- Profile View -->
+        <section class="screen" id="profile">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">My Profile</span>
+          </div>
+          <div style="padding: 20px; max-width: 520px; margin: 0 auto;">
+            <h1>Profile</h1>
+
+            <div class="card">
+              <div class="grid-2">
+                <div>
+                  <div class="small muted">Name</div>
+                  <div style="font-weight: 600;">Juan Dela Cruz</div>
+                </div>
+                <div>
+                  <div class="small muted">Student ID</div>
+                  <div style="font-weight: 600; font-family: var(--font-mono);">2023-01234</div>
+                </div>
+                <div>
+                  <div class="small muted">Sex</div>
+                  <div style="font-weight: 600;">Male</div>
+                </div>
+                <div>
+                  <div class="small muted">Date of Birth</div>
+                  <div style="font-weight: 600;">March 15, 2007</div>
+                </div>
+                <div>
+                  <div class="small muted">Program</div>
+                  <div style="font-weight: 600;">BS Computer Science</div>
+                </div>
+                <div>
+                  <div class="small muted">Section</div>
+                  <div style="font-weight: 600;">FITT 1 - Section A</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="background: #f9fafb;">
+              <div class="small muted">Account</div>
+              <div style="font-weight: 600; margin-top: 4px;">juan.delacruz@cvsu.edu.ph</div>
+              <div class="small muted" style="margin-top: 8px;">
+                Signed in with Google · Consent given on Jan 10, 2027
+              </div>
+            </div>
+
+            <div class="card" style="background: #eff6ff; border-color: #bfdbfe;">
+              <p class="small" style="margin: 0; color: #1e40af;">
+                <strong>Note:</strong> Sex and student ID are immutable. To request a correction,
+                email <a href="mailto:w.keiaa.nim@gmail.com">w.keiaa.nim@gmail.com</a>.
+              </p>
+            </div>
+
+            <button class="btn btn-danger btn-block" style="margin-top: 16px;">Sign out</button>
+          </div>
+        </section>
+
+        <!-- PDF Export Preview -->
+        <section class="screen hidden" id="pdf">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">PDF Preview</span>
+          </div>
+          <div style="padding: 20px; background: #e5e7eb; min-height: 600px;">
+            <div style="max-width: 640px; margin: 0 auto; background: #fff; padding: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); border-radius: 4px;">
+              <!-- PDF header -->
+              <div style="text-align: center; border-bottom: 2px solid #2563eb; padding-bottom: 16px; margin-bottom: 24px;">
+                <div style="font-size: 11px; letter-spacing: 0.1em; color: #6b7280;">CAVITE STATE UNIVERSITY</div>
+                <div style="font-size: 20px; font-weight: 700; color: #2563eb; margin: 4px 0;">PACER — Physical Fitness Test Report</div>
+                <div style="font-size: 12px; color: #6b7280;">Generated Jan 20, 2027</div>
+              </div>
+
+              <!-- Student info -->
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px; margin-bottom: 24px;">
+                <div><strong>Name:</strong> Juan Dela Cruz</div>
+                <div><strong>Student ID:</strong> 2023-01234</div>
+                <div><strong>Sex:</strong> Male</div>
+                <div><strong>Age:</strong> 19 (on test date)</div>
+                <div><strong>Program:</strong> BS Computer Science</div>
+                <div><strong>Section:</strong> FITT 1 - Section A</div>
+              </div>
+
+              <!-- Session -->
+              <div style="margin-bottom: 24px;">
+                <div style="font-size: 14px; font-weight: 700; color: #2563eb; margin-bottom: 8px;">Health-Related Day 1 · Jan 15, 2027 · Pre-test</div>
+                <table style="font-size: 12px;">
+                  <thead>
+                    <tr style="background: #f3f4f6;">
+                      <th style="padding: 6px;">Test</th>
+                      <th style="padding: 6px;">Value</th>
+                      <th style="padding: 6px;">Classification</th>
+                      <th style="padding: 6px;">Points</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td style="padding: 6px;">BMI</td><td style="padding: 6px;">22.9</td><td style="padding: 6px;">Normal</td><td style="padding: 6px;">5</td></tr>
+                    <tr><td style="padding: 6px;">3-Minute Step Test</td><td style="padding: 6px;">95 bpm</td><td style="padding: 6px;">Good</td><td style="padding: 6px;">5</td></tr>
+                    <tr><td style="padding: 6px;">Sit and Reach</td><td style="padding: 6px;">+15 cm</td><td style="padding: 6px;">Good</td><td style="padding: 6px;">4</td></tr>
+                    <tr><td style="padding: 6px;">Back Extension</td><td style="padding: 6px;">25 cm</td><td style="padding: 6px;">Good</td><td style="padding: 6px;">4</td></tr>
+                    <tr><td style="padding: 6px;">Zipper Test</td><td style="padding: 6px;">+3.0 cm</td><td style="padding: 6px;">Good</td><td style="padding: 6px;">3</td></tr>
+                    <tr><td style="padding: 6px;">Push-Up</td><td style="padding: 6px;">30 reps</td><td style="padding: 6px;">Above Average</td><td style="padding: 6px;">4</td></tr>
+                    <tr><td style="padding: 6px;">Sit-Up</td><td style="padding: 6px;">35 reps</td><td style="padding: 6px;">Average</td><td style="padding: 6px;">3</td></tr>
+                    <tr><td style="padding: 6px;">Squat</td><td style="padding: 6px;">28 reps</td><td style="padding: 6px;">Average</td><td style="padding: 6px;">3</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Overall grade -->
+              <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; padding: 16px; text-align: center; margin-bottom: 24px;">
+                <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: #6b7280;">Overall Rating</div>
+                <div style="font-size: 24px; font-weight: 700; color: #1d4ed8; margin: 4px 0;">Above Average</div>
+                <div style="font-size: 13px; color: #6b7280;">Grade range: 92–94 · Equivalent: 1.50</div>
+                <div style="font-size: 11px; color: #6b7280; margin-top: 8px;">Average: 31 / 8 = 3.875 → rounded to 4</div>
+              </div>
+
+              <!-- Footer -->
+              <div style="font-size: 10px; color: #6b7280; text-align: center; border-top: 1px solid #e5e7eb; padding-top: 12px;">
+                Scoring computed using Pacer config v1.0.0 · Based on CSPEAR PFT Standard (Sept 18, 2024) with Pacer rulings.<br/>
+                This report is for educational assessment purposes only and does not constitute medical advice.
+              </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+              <button class="btn btn-primary">⬇ Download PDF</button>
+              <button class="btn btn-secondary" style="margin-left: 8px;">Cancel</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-set-breakpoint]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.frame').dataset.breakpoint = btn.dataset.setBreakpoint;
+        document.querySelectorAll('[data-set-breakpoint]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('[data-screen]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        document.getElementById(btn.dataset.screen).classList.remove('hidden');
+        document.querySelectorAll('[data-screen]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

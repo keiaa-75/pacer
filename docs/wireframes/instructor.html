@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacer Wireframes — Instructor</title>
+  <link rel="stylesheet" href="wireframes.css" />
+</head>
+<body>
+
+  <div class="breakpoint-bar">
+    <span class="breakpoint-bar__label">Viewport:</span>
+    <button data-set-breakpoint="mobile">Mobile (375)</button>
+    <button data-set-breakpoint="tablet">Tablet (768)</button>
+    <button data-set-breakpoint="desktop">Desktop (1280)</button>
+    <button data-set-breakpoint="auto" class="active">Auto</button>
+    <span style="margin-left: auto;"><a href="index.html" style="color: #93c5fd;">← Back to index</a></span>
+  </div>
+
+  <div class="page">
+    <nav class="screen-nav">
+      <h3>Instructor Flow</h3>
+      <button data-screen="dashboard" class="active">Dashboard</button>
+      <button data-screen="sections">Sections List</button>
+      <button data-screen="section-detail">Section Detail</button>
+      <button data-screen="session-create">Create Session</button>
+      <button data-screen="review-queue">Review Queue</button>
+      <button data-screen="review-single">Review Single Result</button>
+      <button data-screen="exemptions">Exemption Requests</button>
+      <button data-screen="exemption-decision">Exemption Decision</button>
+      <button data-screen="invites">Invite Codes</button>
+      <button data-screen="export">Export</button>
+      <button data-screen="complete">Mark Session Complete</button>
+    </nav>
+
+    <div class="frame-area">
+      <div class="frame" data-breakpoint="auto">
+
+        <!-- Dashboard -->
+        <section class="screen" id="dashboard">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Prof. Ricardo Mendoza</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#" class="active">📊 Dashboard</a>
+              <a href="#">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Dashboard</h1>
+
+              <div class="grid-2" style="margin-bottom: 24px;">
+                <div class="card">
+                  <div class="small muted">Active sessions</div>
+                  <div style="font-size: 28px; font-weight: 700; color: #2563eb;">3</div>
+                </div>
+                <div class="card">
+                  <div class="small muted">Pending review</div>
+                  <div style="font-size: 28px; font-weight: 700; color: #d97706;">47</div>
+                </div>
+              </div>
+
+              <h2>Your sections</h2>
+              <div class="card">
+                <div class="row-between">
+                  <div>
+                    <strong>FITT 1 - Section A</strong>
+                    <div class="small muted">BS Computer Science · 32 students · 1st Sem 2027-2028</div>
+                  </div>
+                  <span class="badge badge-active">1 active session</span>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row-between">
+                  <div>
+                    <strong>FITT 1 - Section B</strong>
+                    <div class="small muted">BS Information Technology · 28 students · 1st Sem 2027-2028</div>
+                  </div>
+                  <span class="badge badge-complete">All complete</span>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row-between">
+                  <div>
+                    <strong>FITT 2 - Section A</strong>
+                    <div class="small muted">BS Computer Science · 30 students · 1st Sem 2027-2028</div>
+                  </div>
+                  <span class="badge badge-active">2 active sessions</span>
+                </div>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Sections List -->
+        <section class="screen hidden" id="sections">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Sections</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <div class="row-between" style="margin-bottom: 16px;">
+                <h1 style="margin: 0;">Your Sections</h1>
+                <button class="btn btn-primary">+ New section</button>
+              </div>
+
+              <div class="card">
+                <div class="row-between" style="margin-bottom: 12px;">
+                  <div>
+                    <strong>FITT 1 - Section A</strong>
+                    <div class="small muted">BS Computer Science · 1st Sem 2027-2028</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm">Open →</button>
+                </div>
+                <div class="small">
+                  <strong>32</strong> students · <strong>5</strong> sessions · <strong>1</strong> active
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="row-between" style="margin-bottom: 12px;">
+                  <div>
+                    <strong>FITT 1 - Section B</strong>
+                    <div class="small muted">BS Information Technology · 1st Sem 2027-2028</div>
+                  </div>
+                  <button class="btn btn-secondary btn-sm">Open →</button>
+                </div>
+                <div class="small">
+                  <strong>28</strong> students · <strong>4</strong> sessions · all complete
+                </div>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Section Detail -->
+        <section class="screen hidden" id="section-detail">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">FITT 1 - Section A</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <div class="row-between" style="margin-bottom: 16px;">
+                <div>
+                  <h1 style="margin: 0;">FITT 1 - Section A</h1>
+                  <p class="muted" style="margin: 4px 0 0;">BS Computer Science · 1st Sem 2027-2028 · 32 students</p>
+                </div>
+                <div>
+                  <button class="btn btn-secondary btn-sm">🔗 Invite codes</button>
+                  <button class="btn btn-primary btn-sm">+ New session</button>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom: 24px;">
+                <div class="card">
+                  <div class="small muted">Sessions</div>
+                  <div style="font-size: 24px; font-weight: 700;">5</div>
+                </div>
+                <div class="card">
+                  <div class="small muted">Pending review</div>
+                  <div style="font-size: 24px; font-weight: 700; color: #d97706;">12</div>
+                </div>
+              </div>
+
+              <h2>Sessions</h2>
+              <div class="card">
+                <div class="row-between">
+                  <div>
+                    <strong>Health-Related Day 1</strong>
+                    <div class="small muted">Jan 15, 2027 · Pre-test</div>
+                  </div>
+                  <div>
+                    <span class="badge badge-active">Active</span>
+                    <button class="btn btn-secondary btn-sm" style="margin-left: 8px;">Review →</button>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="row-between">
+                  <div>
+                    <strong>Skill-Related Day 2</strong>
+                    <div class="small muted">Jan 22, 2027 · Pre-test</div>
+                  </div>
+                  <div>
+                    <span class="badge badge-complete">Complete</span>
+                    <button class="btn btn-secondary btn-sm" style="margin-left: 8px;">View →</button>
+                  </div>
+                </div>
+              </div>
+
+              <h2 style="margin-top: 24px;">Roster</h2>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>ID</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Juan Dela Cruz</td><td>2023-01234</td><td><span class="badge badge-active">Active</span></td></tr>
+                  <tr><td>Maria Santos</td><td>2023-05678</td><td><span class="badge badge-active">Active</span></td></tr>
+                  <tr><td>Carlos Reyes</td><td>2022-09012</td><td><span class="badge badge-active">Active</span></td></tr>
+                  <tr><td>Ana Lopez</td><td>2023-03456</td><td><span class="badge badge-active">Active</span></td></tr>
+                </tbody>
+              </table>
+            </main>
+          </div>
+        </section>
+
+        <!-- Create Session -->
+        <section class="screen hidden" id="session-create">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Create Session</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Create session</h1>
+              <p class="muted">FITT 1 - Section A</p>
+
+              <div class="card" style="max-width: 520px;">
+                <div class="form-group">
+                  <label class="form-label">Assessment plan</label>
+                  <select class="form-select">
+                    <option>Health-Related (Day 1)</option>
+                    <option>Skill-Related — CSPEAR (Day 2)</option>
+                    <option>Skill-Related — Non-CSPEAR (Day 2)</option>
+                    <option>Low Planking (observation only)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Session type</label>
+                  <select class="form-select">
+                    <option>Pre-test</option>
+                    <option>Post-test</option>
+                    <option>Regular</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Link to pre-test (optional)</label>
+                  <select class="form-select">
+                    <option>— None —</option>
+                    <option>Health-Related Day 1 · Jan 15, 2027 (Pre-test)</option>
+                  </select>
+                  <p class="form-hint">Link this post-test to a previous pre-test for comparison.</p>
+                </div>
+                <button class="btn btn-primary btn-block">Create session</button>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Review Queue -->
+        <section class="screen hidden" id="review-queue">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Review Queue</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <div class="row-between" style="margin-bottom: 16px;">
+                <div>
+                  <h1 style="margin: 0;">Review Queue</h1>
+                  <p class="muted" style="margin: 4px 0 0;">Health-Related Day 1 · FITT 1 - Section A</p>
+                </div>
+                <button class="btn btn-success">✓ Mark session complete</button>
+              </div>
+
+              <div class="grid-2" style="margin-bottom: 24px;">
+                <div class="card">
+                  <div class="small muted">Pending</div>
+                  <div style="font-size: 24px; font-weight: 700; color: #d97706;">10</div>
+                </div>
+                <div class="card">
+                  <div class="small muted">Flagged by peers</div>
+                  <div style="font-size: 24px; font-weight: 700; color: #dc2626;">2</div>
+                </div>
+              </div>
+
+              <h3>Flagged (review first)</h3>
+              <div class="review-item" style="border-left: 4px solid #dc2626;">
+                <div class="review-item__info">
+                  <div class="review-item__test">Carlos Reyes · Back Extension</div>
+                  <div class="review-item__value">25 cm · Good · 4 pts</div>
+                  <div class="small" style="color: #991b1b; margin-top: 4px;">
+                    ⚑ Flagged by Maria Santos: "Value seems too high for recorded attempt."
+                  </div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Review →</button>
+              </div>
+
+              <h3 style="margin-top: 24px;">Pending</h3>
+              <div class="review-item">
+                <div class="review-item__info">
+                  <div class="review-item__test">Juan Dela Cruz · Sit-Up</div>
+                  <div class="review-item__value">35 reps · Average · 3 pts</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Review →</button>
+              </div>
+              <div class="review-item">
+                <div class="review-item__info">
+                  <div class="review-item__test">Juan Dela Cruz · Squat</div>
+                  <div class="review-item__value">28 reps · Average · 3 pts</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Review →</button>
+              </div>
+              <div class="review-item">
+                <div class="review-item__info">
+                  <div class="review-item__test">Maria Santos · Push-Up</div>
+                  <div class="review-item__value">22 reps (modified) · Good · 5 pts</div>
+                </div>
+                <button class="btn btn-secondary btn-sm">Review →</button>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Review Single Result -->
+        <section class="screen hidden" id="review-single">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Review Result</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Review result</h1>
+
+              <div class="card" style="background: #fef3c7; border-color: #fde68a;">
+                <div class="small" style="color: #92400e;">
+                  <strong>⚑ Flagged by Maria Santos:</strong> "Value seems too high for recorded attempt."
+                </div>
+              </div>
+
+              <div class="card" style="margin-top: 16px;">
+                <h3>Carlos Reyes · Back Extension</h3>
+                <div class="small muted">Health-Related Day 1 · Jan 15, 2027</div>
+
+                <div class="grid-2" style="margin-top: 16px;">
+                  <div>
+                    <div class="small muted">Raw input</div>
+                    <div style="font-size: 18px; font-weight: 600;">25 cm</div>
+                    <div class="small muted">Attempts: [23, 25, 24]</div>
+                  </div>
+                  <div>
+                    <div class="small muted">Computed</div>
+                    <div style="font-size: 18px; font-weight: 600;">Good · 4 pts</div>
+                    <div class="small muted">Config v1.0.0</div>
+                  </div>
+                </div>
+
+                <h4 style="margin-top: 20px;">Audit trail</h4>
+                <div class="small" style="font-family: var(--font-mono); background: #f9fafb; padding: 8px; border-radius: 4px;">
+                  <div>• created · Carlos · Jan 15, 10:32</div>
+                  <div>• flagged · Maria · Jan 15, 11:15 · "Value seems too high"</div>
+                </div>
+              </div>
+
+              <div class="card" style="margin-top: 16px;">
+                <h3>Your decision</h3>
+                <div class="grid-2" style="margin-top: 12px;">
+                  <button class="btn btn-success btn-block">✓ Approve</button>
+                  <button class="btn btn-danger btn-block">✗ Reject</button>
+                </div>
+                <div class="form-group" style="margin-top: 16px;">
+                  <label class="form-label">Reason (required for rejection)</label>
+                  <textarea class="form-textarea" rows="3" placeholder="e.g., Value appears incorrect. Please retest with partner confirmation."></textarea>
+                </div>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Exemption Requests -->
+        <section class="screen hidden" id="exemptions">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Exemption Requests</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Exemption Requests</h1>
+              <p class="muted">Health-Related Day 1 · FITT 1 - Section A</p>
+
+              <div class="card" style="border-left: 4px solid #d97706;">
+                <div class="row-between">
+                  <div>
+                    <strong>Carlos Reyes</strong> · Back Extension
+                    <div class="small muted" style="margin-top: 4px;">
+                      "Recent lower back strain. Medical clearance from the university clinic pending."
+                    </div>
+                    <div class="small muted" style="margin-top: 4px;">Submitted: Jan 14, 2027</div>
+                  </div>
+                  <button class="btn btn-primary btn-sm">Decide →</button>
+                </div>
+              </div>
+
+              <div class="card" style="border-left: 4px solid #d97706;">
+                <div class="row-between">
+                  <div>
+                    <strong>Ana Lopez</strong> · Low Planking
+                    <div class="small muted" style="margin-top: 4px;">
+                      "Knee injury from varsity practice. Doctor's note attached to clinic."
+                    </div>
+                    <div class="small muted" style="margin-top: 4px;">Submitted: Jan 14, 2027</div>
+                  </div>
+                  <button class="btn btn-primary btn-sm">Decide →</button>
+                </div>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Exemption Decision -->
+        <section class="screen hidden" id="exemption-decision">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Exemption Decision</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Decide on exemption</h1>
+
+              <div class="card">
+                <div class="row-between" style="margin-bottom: 12px;">
+                  <strong>Carlos Reyes · Back Extension</strong>
+                  <span class="badge badge-pending">Pending decision</span>
+                </div>
+                <div class="small muted">Health-Related Day 1 · FITT 1 - Section A</div>
+                <div style="margin-top: 12px; padding: 12px; background: #f9fafb; border-radius: 4px;">
+                  <strong>Student's reason:</strong><br/>
+                  "Recent lower back strain. Medical clearance from the university clinic pending. Expected to resume in 2 weeks."
+                </div>
+              </div>
+
+              <div class="card" style="margin-top: 16px;">
+                <h3>Your decision</h3>
+                <div class="grid-2" style="margin-top: 12px;">
+                  <button class="btn btn-success btn-block">✓ Approve exemption</button>
+                  <button class="btn btn-danger btn-block">✗ Deny — student must perform</button>
+                </div>
+                <p class="small muted" style="margin-top: 12px;">
+                  If approved, this test will be excluded from the student's grade denominator.
+                </p>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Invite Codes -->
+        <section class="screen hidden" id="invites">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Invite Codes</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Invite Codes</h1>
+              <p class="muted">FITT 1 - Section A</p>
+
+              <div class="card">
+                <h3>Student join code</h3>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px;">
+                  <code style="font-size: 24px; font-weight: 700; letter-spacing: 0.15em; color: #2563eb;">FITT1-A27</code>
+                  <button class="btn btn-secondary btn-sm">📋 Copy</button>
+                </div>
+                <div class="small muted" style="margin-top: 8px;">
+                  24 of 32 students have joined · Unlimited uses · No expiration
+                </div>
+                <button class="btn btn-secondary btn-sm" style="margin-top: 12px;">Regenerate code</button>
+              </div>
+
+              <div class="card" style="margin-top: 16px;">
+                <h3>Instructor invite code</h3>
+                <div style="display: flex; align-items: center; gap: 12px; margin-top: 12px;">
+                  <code style="font-size: 24px; font-weight: 700; letter-spacing: 0.15em; color: #16a34a;">INST-7K9M2</code>
+                  <button class="btn btn-secondary btn-sm">📋 Copy</button>
+                </div>
+                <div class="small muted" style="margin-top: 8px;">
+                  0 of 1 uses · Single-use · No expiration
+                </div>
+                <p class="small muted" style="margin-top: 8px;">
+                  Share this code with another instructor to grant them access to Pacer. They will be able to create their own sections.
+                </p>
+                <button class="btn btn-secondary btn-sm" style="margin-top: 12px;">Generate new instructor code</button>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Export -->
+        <section class="screen hidden" id="export">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Export</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Export Section Data</h1>
+              <p class="muted">FITT 1 - Section A · Health-Related Day 1</p>
+
+              <div class="card" style="max-width: 520px;">
+                <div class="form-group">
+                  <label class="form-label">Format</label>
+                  <div class="grid-2">
+                    <label class="card" style="cursor: pointer; margin: 0; border-color: #2563eb; background: #eff6ff;">
+                      <input type="radio" name="format" checked style="margin-right: 8px;" />
+                      <strong>Excel (.xlsx)</strong>
+                      <div class="small muted">Full data with raw + computed</div>
+                    </label>
+                    <label class="card" style="cursor: pointer; margin: 0;">
+                      <input type="radio" name="format" style="margin-right: 8px;" />
+                      <strong>CSV (.csv)</strong>
+                      <div class="small muted">Plain text, universal</div>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Include</label>
+                  <div class="checkbox-row"><input type="checkbox" checked /> Student PII (name, ID, sex, DOB)</div>
+                  <div class="checkbox-row"><input type="checkbox" checked /> Raw inputs</div>
+                  <div class="checkbox-row"><input type="checkbox" checked /> Computed classifications and points</div>
+                  <div class="checkbox-row"><input type="checkbox" checked /> Audit trail</div>
+                </div>
+
+                <button class="btn btn-primary btn-block">⬇ Download export</button>
+              </div>
+            </main>
+          </div>
+        </section>
+
+        <!-- Mark Session Complete -->
+        <section class="screen hidden" id="complete">
+          <div class="app-topbar">
+            <span class="app-topbar__brand">Pacer</span>
+            <span class="app-topbar__user">Confirm Completion</span>
+          </div>
+          <div class="instructor-layout">
+            <aside class="instructor-sidebar">
+              <a href="#">📊 Dashboard</a>
+              <a href="#" class="active">📚 Sections</a>
+              <a href="#">🔔 Alerts</a>
+              <a href="#">👤 Profile</a>
+            </aside>
+            <main class="instructor-main">
+              <h1>Mark session complete?</h1>
+
+              <div class="card" style="background: #fef3c7; border-color: #fde68a;">
+                <div class="small" style="color: #92400e;">
+                  <strong>Health-Related Day 1</strong> · FITT 1 - Section A<br/>
+                  <strong>32 students</strong> · all results approved or exempted
+                </div>
+              </div>
+
+              <div class="card" style="margin-top: 16px;">
+                <h3>Before you confirm:</h3>
+                <ul style="margin: 12px 0; padding-left: 20px; font-size: 14px;">
+                  <li>All required results have been reviewed</li>
+                  <li>All exemption requests have been decided</li>
+                  <li>All flagged results have been resolved</li>
+                </ul>
+                <p class="small muted">
+                  Once marked complete, students can no longer enter or re-enter results for this session.
+                  You can reopen the session later if needed.
+                </p>
+              </div>
+
+              <div class="grid-2" style="margin-top: 16px;">
+                <button class="btn btn-secondary btn-block">Cancel</button>
+                <button class="btn btn-success btn-block">✓ Mark complete</button>
+              </div>
+            </main>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('[data-set-breakpoint]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelector('.frame').dataset.breakpoint = btn.dataset.setBreakpoint;
+        document.querySelectorAll('[data-set-breakpoint]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+    document.querySelectorAll('[data-screen]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
+        document.getElementById(btn.dataset.screen).classList.remove('hidden');
+        document.querySelectorAll('[data-screen]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
