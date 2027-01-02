@@ -77,7 +77,7 @@ describe('Boundary conditions — every range start and end', () => {
     });
   });
 
-  describe('Sit and Reach — men', () => {
+  describe('Sit and Reach — men (repeated-attempts input shape)', () => {
     it.each([
       { cm: 28, classification: 'Super', points: 6 },
       { cm: 27, classification: 'Excellent', points: 5 },
@@ -92,7 +92,7 @@ describe('Boundary conditions — every range start and end', () => {
       { cm: -20, classification: 'Poor', points: 1 },
       { cm: -21, classification: 'Very Poor', points: 0 },
     ])('$cm cm → $classification', ({ cm, classification, points }) => {
-      const r = scoreActivity(sitAndReach, { value: cm }, male25);
+      const r = scoreActivity(sitAndReach, { values: [cm] }, male25);
       expect(r.classification).toBe(classification);
       expect(r.points).toBe(points);
     });
@@ -109,7 +109,7 @@ describe('Boundary conditions — every range start and end', () => {
       { cm: 9, classification: 'Poor', points: 1 },
       { cm: 0, classification: 'Poor', points: 1 },
     ])('$cm cm → $classification ($points pts)', ({ cm, classification, points }) => {
-      const r = scoreActivity(backExtension, { value: cm }, male25);
+      const r = scoreActivity(backExtension, { values: [cm] }, male25);
       expect(r.classification).toBe(classification);
       expect(r.points).toBe(points);
     });
@@ -139,7 +139,7 @@ describe('Boundary conditions — every range start and end', () => {
       { reps: 48, classification: 'Excellent', points: 6 },
       { reps: 47, classification: 'Good', points: 5 },
       { reps: 39, classification: 'Good', points: 5 },
-      { reps: 38, classification: 'Good', points: 5 },
+      { reps: 38, classification: 'Above Average', points: 4 },
       { reps: 30, classification: 'Above Average', points: 4 },
       { reps: 29, classification: 'Average', points: 3 },
       { reps: 17, classification: 'Average', points: 3 },

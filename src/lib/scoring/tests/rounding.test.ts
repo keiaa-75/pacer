@@ -37,7 +37,7 @@ describe('Rounding rules (rulings 3.8)', () => {
     ])(
       'raw $raw cm → normalized $normalized → $classification ($points pts)',
       ({ raw, normalized, classification, points }) => {
-        const result = scoreActivity(sitAndReach, { value: raw }, male25);
+        const result = scoreActivity(sitAndReach, { values: [raw] }, male25);
         expect(result.status).toBe('scored');
         expect(result.selectedValue).toBe(normalized);
         expect(result.classification).toBe(classification);
@@ -54,7 +54,7 @@ describe('Rounding rules (rulings 3.8)', () => {
     ])(
       'raw $raw cm → normalized $normalized → $classification',
       ({ raw, normalized, classification, points }) => {
-        const result = scoreActivity(backExtension, { value: raw }, male25);
+        const result = scoreActivity(backExtension, { values: [raw] }, male25);
         expect(result.selectedValue).toBe(normalized);
         expect(result.classification).toBe(classification);
         expect(result.points).toBe(points);
@@ -70,7 +70,7 @@ describe('Rounding rules (rulings 3.8)', () => {
     ])(
       'raw $raw cm → normalized $normalized → $classification',
       ({ raw, normalized, classification, points }) => {
-        const result = scoreActivity(verticalJump, { value: raw }, male25);
+        const result = scoreActivity(verticalJump, { values: [raw] }, male25);
         expect(result.selectedValue).toBe(normalized);
         expect(result.classification).toBe(classification);
         expect(result.points).toBe(points);

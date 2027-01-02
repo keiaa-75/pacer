@@ -40,7 +40,7 @@ export function scoreAssessment(
       if (activity.inclusion === 'required') {
         missingActivities.push(activity.testId);
       }
-      
+
       activities.push({
         testId: activity.testId,
         status: 'missing',
@@ -99,18 +99,22 @@ export function scoreAssessment(
 
 /**
  * Calculate the overall grade from activity results.
+ * Returns null when there are no scored activities (e.g., an all-ungraded plan
+ * like Low Planking), so the assessment can still be "complete" without a grade.
  */
 function calculateOverallGrade(
   activities: ActivityResult[],
   gradingScale: GradingScale
-): OverallGrade {
+): OverallGrade | null {
   // Filter to only scored activities with points
   const scoredActivities = activities.filter(
     a => a.status === 'scored' && a.points !== null
   );
 
+  // An assessment with only ungraded observations (e.g., Low Planking) is
+  // complete but has no overall grade.
   if (scoredActivities.length === 0) {
-    throw new Error('No scored activities to calculate overall grade');
+    return null;
   }
 
   // Sum points
