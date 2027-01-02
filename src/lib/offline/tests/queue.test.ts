@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { OfflineQueue, InMemoryStorage } from '../queue';
+import type { CreateAssessmentPayload } from '../types';
 
 describe('OfflineQueue', () => {
   let queue: OfflineQueue;
@@ -44,10 +45,10 @@ describe('OfflineQueue', () => {
       await queue.enqueue('CREATE_ASSESSMENT', { testId: 'step-test' } as any);
 
       const first = await queue.dequeue();
-      expect(first?.payload.testId).toBe('bmi');
+      expect((first?.payload as CreateAssessmentPayload | undefined)?.testId).toBe('bmi');
 
       const second = await queue.dequeue();
-      expect(second?.payload.testId).toBe('step-test');
+      expect((second?.payload as CreateAssessmentPayload | undefined)?.testId).toBe('step-test');
 
       const third = await queue.dequeue();
       expect(third).toBeNull();
@@ -59,7 +60,7 @@ describe('OfflineQueue', () => {
       await queue.enqueue('CREATE_ASSESSMENT', { testId: 'bmi' } as any);
 
       const peeked = await queue.peek();
-      expect(peeked?.payload.testId).toBe('bmi');
+      expect((peeked?.payload as CreateAssessmentPayload | undefined)?.testId).toBe('bmi');
 
       const all = await queue.getAll();
       expect(all.length).toBe(1);

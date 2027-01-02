@@ -1,6 +1,6 @@
 import { redirect } from '@sveltejs/kit';
 import { auth, db } from '#lib/firebase';
-import { browser } from '$app/environment';
+import { browser } from '$app/env';
 import { doc, getDoc } from 'firebase/firestore';
 
 export async function load() {

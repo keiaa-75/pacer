@@ -22,8 +22,8 @@ const AgeBandSchema = z.object({
 const NormRangeSchema = z.object({
   min: z.number().optional(),
   max: z.number().optional(),
-  minInclusive: z.boolean().optional(),
-  maxInclusive: z.boolean().optional(),
+  minInclusive: z.boolean().optional().default(true),
+  maxInclusive: z.boolean().optional().default(true),
   classification: z.string().min(1)
 }).refine(data => {
   if (data.min === undefined && data.max === undefined) {

@@ -7,6 +7,7 @@ import {
   validateNormGroups,
   validatePointMappings
 } from '../validation';
+import type { TestConfig } from '../types';
 
 // Import all test configurations
 import bmi from '../tests/bmi.json';
@@ -34,21 +35,21 @@ import lowPlankingPlan from '../plans/low-planking.json';
 import overallGrading from '../grading/overall-grading.json';
 
 describe('Test Configuration Validation', () => {
-  const allTests = [
-    { name: 'BMI', config: bmi },
-    { name: 'Step Test', config: stepTest },
-    { name: 'Sit and Reach', config: sitAndReach },
-    { name: 'Back Extension', config: backExtension },
-    { name: 'Zipper', config: zipper },
-    { name: 'Push-Up', config: pushUp },
-    { name: 'Sit-Up', config: sitUp },
-    { name: 'Squat', config: squat },
-    { name: 'Beep Test', config: beepTest },
-    { name: 'Sprint', config: sprint },
-    { name: 'T-Test', config: tTest },
-    { name: 'Vertical Jump', config: verticalJump },
-    { name: 'Medicine Ball', config: medicineBall },
-    { name: 'Low Planking', config: lowPlanking }
+  const allTests: Array<{ name: string; config: TestConfig }> = [
+    { name: 'BMI', config: bmi as TestConfig },
+    { name: 'Step Test', config: stepTest as TestConfig },
+    { name: 'Sit and Reach', config: sitAndReach as TestConfig },
+    { name: 'Back Extension', config: backExtension as TestConfig },
+    { name: 'Zipper', config: zipper as TestConfig },
+    { name: 'Push-Up', config: pushUp as TestConfig },
+    { name: 'Sit-Up', config: sitUp as TestConfig },
+    { name: 'Squat', config: squat as TestConfig },
+    { name: 'Beep Test', config: beepTest as TestConfig },
+    { name: 'Sprint', config: sprint as TestConfig },
+    { name: 'T-Test', config: tTest as TestConfig },
+    { name: 'Vertical Jump', config: verticalJump as TestConfig },
+    { name: 'Medicine Ball', config: medicineBall as TestConfig },
+    { name: 'Low Planking', config: lowPlanking as TestConfig }
   ];
 
   describe('Schema Validation', () => {
@@ -56,7 +57,7 @@ describe('Test Configuration Validation', () => {
       it(`${name} should pass schema validation`, () => {
         const result = TestConfigSchema.safeParse(config);
         if (!result.success) {
-          console.error(`${name} validation errors:`, result.error.errors);
+          console.error(`${name} validation errors:`, result.error.issues);
         }
         expect(result.success).toBe(true);
       });
@@ -165,7 +166,7 @@ describe('Test Configuration Validation', () => {
     it('should pass schema validation without classificationOrder entries', () => {
       const result = TestConfigSchema.safeParse(lowPlanking);
       if (!result.success) {
-        console.error('Low Planking validation errors:', result.error.errors);
+        console.error('Low Planking validation errors:', result.error.issues);
       }
       expect(result.success).toBe(true);
     });
@@ -213,7 +214,7 @@ describe('Assessment Plan Validation', () => {
       it(`${name} plan should pass schema validation`, () => {
         const result = AssessmentPlanSchema.safeParse(config);
         if (!result.success) {
-          console.error(`${name} plan validation errors:`, result.error.errors);
+          console.error(`${name} plan validation errors:`, result.error.issues);
         }
         expect(result.success).toBe(true);
       });
@@ -241,7 +242,7 @@ describe('Grading Scale Validation', () => {
   it('overall grading should pass schema validation', () => {
     const result = GradingScaleSchema.safeParse(overallGrading);
     if (!result.success) {
-      console.error('Grading scale validation errors:', result.error.errors);
+      console.error('Grading scale validation errors:', result.error.issues);
     }
     expect(result.success).toBe(true);
   });
