@@ -25,6 +25,7 @@
       ]
     }
   ],
+  "classificationOrder": ["Fastest", "Average", "Slowest", "SlowerThan904"],
   "points": {
     "Fastest": 5,
     "Average": 3,

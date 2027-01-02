@@ -41,6 +41,7 @@
       ]
     }
   ],
+  "classificationOrder": ["Super", "Excellent", "Good", "Average", "Fair", "Poor", "Very Poor"],
   "overlapResolution": "higherRating",
   "points": {
     "Super": 6,

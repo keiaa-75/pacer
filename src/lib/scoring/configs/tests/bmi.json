@@ -19,6 +19,7 @@
       ]
     }
   ],
+  "classificationOrder": ["Normal", "Underweight", "Overweight", "Obese"],
   "points": {
     "Obese": 0,
     "Overweight": 2,

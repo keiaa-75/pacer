@@ -170,6 +170,7 @@
       ]
     }
   ],
+  "classificationOrder": ["Excellent", "Good", "Above Average", "Average", "Below Average", "Poor", "Very Poor"],
   "points": {
     "Excellent": 6,
     "Good": 5,

@@ -33,6 +33,7 @@
       ]
     }
   ],
+  "classificationOrder": ["Excellent", "Average", "Below Average"],
   "points": {
     "Excellent": 6,
     "Average": 3,

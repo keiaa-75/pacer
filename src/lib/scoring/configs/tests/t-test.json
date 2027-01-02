@@ -35,6 +35,7 @@
       ]
     }
   ],
+  "classificationOrder": ["Excellent", "Good", "Average", "Poor"],
   "points": {
     "Excellent": 6,
     "Good": 5,
