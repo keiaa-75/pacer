@@ -1,7 +1,439 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && request.auth.token.email == 'w.keiaa.nim@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    function getUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid));
+    }
+
+    function getUserData() {
+      return getUserDoc().data;
+    }
+
+    function userExists() {
+      return getUserDoc() != null;
+    }
+
+    function isStudent() {
+      return userExists() && getUserData().role == 'student';
+    }
+
+    function isInstructor() {
+      return userExists() && getUserData().role == 'instructor';
+    }
+
+    function getUserSectionId() {
+      return isStudent() ? getUserData().sectionId : null;
+    }
+
+    function hasConsent() {
+      return userExists() && getUserData().consentGiven == true;
+    }
+
+    function isSectionInstructor(sectionId) {
+      return isInstructor()
+        && get(/databases/$(database)/documents/sections/$(sectionId)).data.instructorId == request.auth.uid;
+    }
+
+    function sectionExists(sectionId) {
+      return get(/databases/$(database)/documents/sections/$(sectionId)) != null;
+    }
+
+    function sessionExists(sessionId) {
+      return get(/databases/$(database)/documents/sessions/$(sessionId)) != null;
+    }
+
+    function isValidNewUser(data) {
+      return data.keys().hasOnly([
+        'role', 'studentId', 'name', 'sex', 'dob', 'program',
+        'sectionId', 'consentGiven', 'createdAt', 'updatedAt'
+      ])
+      && data.role is string
+      && data.role in ['student', 'instructor']
+      && (isAdmin() || data.role == 'student')
+      && data.name is string
+      && data.name.size() > 0
+      && data.name.size() <= 100
+      && data.sex is string
+      && data.sex in ['male', 'female']
+      && data.dob is timestamp
+      && data.program is string
+      && data.program.size() > 0
+      && data.program.size() <= 100
+      && data.consentGiven is boolean
+      && data.consentGiven == true
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp
+      && (
+        (data.role == 'student' && data.studentId is string && data.studentId.size() > 0 && data.studentId.size() <= 50)
+        || (data.role == 'instructor' && !(data.studentId is string))
+      )
+      && (!(data.sectionId is string) || isAdmin());
+    }
+
+    function isValidUserUpdate(newData, oldData) {
+      return newData.keys().hasOnly([
+        'role', 'studentId', 'name', 'sex', 'dob', 'program',
+        'sectionId', 'consentGiven', 'createdAt', 'updatedAt'
+      ])
+      && newData.createdAt == oldData.createdAt
+      && (isAdmin() || newData.role == oldData.role)
+      && (isAdmin() || newData.sex == oldData.sex)
+      && (!(oldData.studentId is string) || newData.studentId == oldData.studentId)
+      && (oldData.consentGiven == false || newData.consentGiven == true)
+      && (!(oldData.sectionId is string) || newData.sectionId == oldData.sectionId)
+      && newData.name is string
+      && newData.name.size() > 0
+      && newData.name.size() <= 100
+      && newData.sex is string
+      && newData.sex in ['male', 'female']
+      && newData.dob is timestamp
+      && newData.program is string
+      && newData.program.size() > 0
+      && newData.program.size() <= 100
+      && newData.consentGiven is boolean
+      && newData.consentGiven == true
+      && newData.updatedAt is timestamp;
+    }
+
+    function isValidSection(data) {
+      return data.keys().hasOnly([
+        'name', 'program', 'instructorId', 'semester', 'description', 'createdAt'
+      ])
+      && data.name is string
+      && data.name.size() > 0
+      && data.name.size() <= 100
+      && data.program is string
+      && data.program.size() > 0
+      && data.program.size() <= 100
+      && data.instructorId is string
+      && data.instructorId.size() > 0
+      && data.semester is string
+      && data.semester.size() > 0
+      && data.semester.size() <= 50
+      && (!(data.description is string) || (data.description is string && data.description.size() <= 500))
+      && data.createdAt is timestamp;
+    }
+
+    function isValidSectionUpdate(newData, oldData) {
+      return newData.keys().hasOnly([
+        'name', 'program', 'instructorId', 'semester', 'description', 'createdAt'
+      ])
+      && newData.createdAt == oldData.createdAt
+      && newData.instructorId == oldData.instructorId
+      && newData.name is string
+      && newData.name.size() > 0
+      && newData.name.size() <= 100
+      && newData.program is string
+      && newData.program.size() > 0
+      && newData.program.size() <= 100
+      && newData.semester is string
+      && newData.semester.size() > 0
+      && newData.semester.size() <= 50
+      && (!(newData.description is string) || (newData.description is string && newData.description.size() <= 500));
+    }
+
+    function isValidSession(data) {
+      return data.keys().hasOnly([
+        'sectionId', 'planId', 'instructorId', 'sessionType',
+        'linkedSessionId', 'status', 'createdAt', 'updatedAt'
+      ])
+      && data.sectionId is string
+      && data.sectionId.size() > 0
+      && data.planId is string
+      && data.planId in [
+        'health-related',
+        'skill-related-cspear',
+        'skill-related-non-cspear',
+        'low-planking-observation'
+      ]
+      && data.instructorId is string
+      && data.instructorId.size() > 0
+      && data.sessionType is string
+      && data.sessionType in ['pre', 'post', 'regular']
+      && (!(data.linkedSessionId is string) || (data.linkedSessionId is string && data.linkedSessionId.size() > 0))
+      && data.status is string
+      && data.status in ['draft', 'active', 'complete']
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidSessionUpdate(newData, oldData) {
+      return newData.keys().hasOnly([
+        'sectionId', 'planId', 'instructorId', 'sessionType',
+        'linkedSessionId', 'status', 'createdAt', 'updatedAt'
+      ])
+      && newData.createdAt == oldData.createdAt
+      && newData.sectionId == oldData.sectionId
+      && newData.planId == oldData.planId
+      && newData.instructorId == oldData.instructorId
+      && newData.sessionType == oldData.sessionType
+      && (!(oldData.linkedSessionId is string) || newData.linkedSessionId == oldData.linkedSessionId)
+      && newData.status is string
+      && newData.status in ['draft', 'active', 'complete']
+      && newData.updatedAt is timestamp;
+    }
+
+    function isValidAssessment(data) {
+      return data.keys().hasOnly([
+        'sessionId', 'studentId', 'testId', 'rawInput', 'computed',
+        'configVersion', 'status', 'exemptionReason', 'auditTrail',
+        'createdAt', 'updatedAt'
+      ])
+      && data.sessionId is string
+      && data.sessionId.size() > 0
+      && data.studentId is string
+      && data.studentId.size() > 0
+      && data.testId is string
+      && data.testId in [
+        'bmi', 'step-test', 'sit-and-reach', 'back-extension', 'zipper',
+        'push-up', 'sit-up', 'squat', 'beep-test', 'sprint', 't-test',
+        'vertical-jump', 'medicine-ball', 'low-planking'
+      ]
+      && data.rawInput is map
+      && data.rawInput.keys().size() <= 50
+      && data.computed is map
+      && data.configVersion is string
+      && data.configVersion.size() > 0
+      && data.configVersion.size() <= 20
+      && data.status is string
+      && data.status in ['pending', 'flagged', 'approved', 'rejected', 'exempt', 'exemption_pending']
+      && (!(data.exemptionReason is string) || (data.exemptionReason is string && data.exemptionReason.size() <= 500))
+      && data.auditTrail is list
+      && data.auditTrail.size() <= 50
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditEntry(entry) {
+      return entry is map
+        && entry.keys().hasOnly(['action', 'actorId', 'timestamp', 'previousValue', 'newValue', 'reason'])
+        && entry.action is string
+        && entry.action in ['created', 'corrected', 'approved', 'flagged', 'rejected', 'exemption_requested', 'exemption_approved', 'exemption_denied', 're_entered']
+        && entry.actorId is string
+        && entry.actorId.size() > 0
+        && entry.timestamp is timestamp;
+    }
+
+    function isValidAssessmentUpdate(newData, oldData) {
+      return newData.keys().hasOnly([
+        'sessionId', 'studentId', 'testId', 'rawInput', 'computed',
+        'configVersion', 'status', 'exemptionReason', 'auditTrail',
+        'createdAt', 'updatedAt'
+      ])
+      && newData.createdAt == oldData.createdAt
+      && newData.sessionId == oldData.sessionId
+      && newData.studentId == oldData.studentId
+      && newData.testId == oldData.testId
+      && newData.configVersion == oldData.configVersion
+      && newData.auditTrail is list
+      && newData.auditTrail.size() <= 50
+      && newData.auditTrail.size() >= oldData.auditTrail.size()
+      && newData.rawInput is map
+      && newData.rawInput.keys().size() <= 50
+      && newData.computed is map
+      && newData.status is string
+      && newData.status in ['pending', 'flagged', 'approved', 'rejected', 'exempt', 'exemption_pending']
+      && (!(newData.exemptionReason is string) || (newData.exemptionReason is string && newData.exemptionReason.size() <= 500))
+      && newData.updatedAt is timestamp
+      && isValidStatusTransition(newData, oldData);
+    }
+
+    function isValidStatusTransition(newData, oldData) {
+      let oldStatus = oldData.status;
+      let newStatus = newData.status;
+      let isOwner = request.auth.uid == oldData.studentId;
+      let sessionInstructorId = get(/databases/$(database)/documents/sessions/$(oldData.sessionId)).data.instructorId;
+      let isSessionInstructor = isInstructor() && request.auth.uid == sessionInstructorId;
+      let adminCanDoAnything = isAdmin();
+
+      return (
+        (oldStatus == 'rejected' && newStatus == 'pending' && isOwner)
+        || (oldStatus == 'pending' && newStatus == 'exemption_pending' && isOwner)
+        || (oldStatus == 'pending' && newStatus == 'flagged' && isStudent() && getUserSectionId() == get(/databases/$(database)/documents/sessions/$(oldData.sessionId)).data.sectionId)
+        || (oldStatus in ['pending', 'flagged'] && newStatus == 'approved' && isSessionInstructor)
+        || (oldStatus in ['pending', 'flagged'] && newStatus == 'rejected' && isSessionInstructor)
+        || (oldStatus == 'exemption_pending' && newStatus == 'exempt' && isSessionInstructor)
+        || (oldStatus == 'exemption_pending' && newStatus == 'pending' && isSessionInstructor)
+        || adminCanDoAnything
+        || (oldStatus == newStatus && (isOwner || isSessionInstructor || adminCanDoAnything))
+      );
+    }
+
+    function isValidInvite(data) {
+      return data.keys().hasOnly([
+        'type', 'sectionId', 'createdBy', 'createdAt', 'expiresAt', 'maxUses', 'currentUses'
+      ])
+      && data.type is string
+      && data.type in ['student', 'instructor']
+      && (
+        (data.type == 'student' && data.sectionId is string && data.sectionId.size() > 0)
+        || (data.type == 'instructor' && !(data.sectionId is string))
+      )
+      && data.createdBy is string
+      && data.createdBy.size() > 0
+      && data.createdAt is timestamp
+      && (!(data.expiresAt is timestamp) || data.expiresAt is timestamp)
+      && (!(data.maxUses is number) || (data.maxUses is number && data.maxUses > 0))
+      && data.currentUses is number
+      && data.currentUses >= 0;
+    }
+
+    function isInviteValid(inviteData) {
+      return (!(inviteData.expiresAt is timestamp) || inviteData.expiresAt > request.time)
+        && (!(inviteData.maxUses is number) || inviteData.currentUses < inviteData.maxUses);
+    }
+
+    match /users/{userId} {
+      allow read: if isAuthenticated() && (
+        request.auth.uid == userId
+        || (isStudent() && resource.data.sectionId is string && resource.data.sectionId == getUserSectionId())
+        || (isInstructor() && resource.data.sectionId is string && isSectionInstructor(resource.data.sectionId))
+        || isAdmin()
+      );
+
+      allow create: if isAuthenticated()
+        && request.auth.uid == userId
+        && isValidNewUser(request.resource.data);
+
+      allow update: if isAuthenticated()
+        && (request.auth.uid == userId || isAdmin())
+        && isValidUserUpdate(request.resource.data, resource.data);
+
+      allow delete: if isAdmin();
+    }
+
+    match /sections/{sectionId} {
+      allow read: if isAuthenticated() && (
+        isSectionInstructor(sectionId)
+        || (isStudent() && getUserSectionId() == sectionId)
+        || isAdmin()
+      );
+
+      allow create: if isAuthenticated()
+        && (isInstructor() || isAdmin())
+        && isValidSection(request.resource.data)
+        && (isAdmin() || request.resource.data.instructorId == request.auth.uid);
+
+      allow update: if isAuthenticated()
+        && (isSectionInstructor(sectionId) || isAdmin())
+        && isValidSectionUpdate(request.resource.data, resource.data);
+
+      allow delete: if isAuthenticated()
+        && (isSectionInstructor(sectionId) || isAdmin());
+    }
+
+    match /sessions/{sessionId} {
+      allow read: if isAuthenticated() && (
+        isSectionInstructor(resource.data.sectionId)
+        || (isStudent() && getUserSectionId() == resource.data.sectionId)
+        || isAdmin()
+      );
+
+      allow create: if isAuthenticated()
+        && (isInstructor() || isAdmin())
+        && isValidSession(request.resource.data)
+        && sectionExists(request.resource.data.sectionId)
+        && (
+          isAdmin()
+          || (
+            isSectionInstructor(request.resource.data.sectionId)
+            && request.resource.data.instructorId == request.auth.uid
+          )
+        );
+
+      allow update: if isAuthenticated()
+        && (isSectionInstructor(resource.data.sectionId) || isAdmin())
+        && isValidSessionUpdate(request.resource.data, resource.data);
+
+      allow delete: if isAuthenticated()
+        && (isSectionInstructor(resource.data.sectionId) || isAdmin());
+    }
+
+    match /assessments/{assessmentId} {
+      function getSessionSectionId() {
+        return get(/databases/$(database)/documents/sessions/$(resource.data.sessionId)).data.sectionId;
+      }
+
+      function getNewSessionSectionId() {
+        return get(/databases/$(database)/documents/sessions/$(request.resource.data.sessionId)).data.sectionId;
+      }
+
+      function isSessionInstructor() {
+        return isInstructor()
+          && get(/databases/$(database)/documents/sessions/$(resource.data.sessionId)).data.instructorId == request.auth.uid;
+      }
+
+      allow read: if isAuthenticated() && hasConsent() && (
+        request.auth.uid == resource.data.studentId
+        || (isStudent() && getUserSectionId() == getSessionSectionId())
+        || isSessionInstructor()
+        || isAdmin()
+      );
+
+      allow create: if isAuthenticated()
+        && hasConsent()
+        && isStudent()
+        && request.auth.uid == request.resource.data.studentId
+        && isValidAssessment(request.resource.data)
+        && sessionExists(request.resource.data.sessionId)
+        && getNewSessionSectionId() == getUserSectionId()
+        && request.resource.data.status in ['pending', 'exemption_pending']
+        && request.resource.data.auditTrail.size() == 1
+        && isValidAuditEntry(request.resource.data.auditTrail[0])
+        && request.resource.data.auditTrail[0].action == 'created'
+        && request.resource.data.auditTrail[0].actorId == request.auth.uid;
+
+      allow update: if isAuthenticated()
+        && hasConsent()
+        && isValidAssessmentUpdate(request.resource.data, resource.data);
+
+      allow delete: if isAdmin();
+    }
+
+    match /invites/{code} {
+      allow read: if isAuthenticated();
+
+      allow create: if isAuthenticated()
+        && (isInstructor() || isAdmin())
+        && isValidInvite(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.currentUses == 0
+        && (
+          isAdmin()
+          || (
+            (request.resource.data.type == 'student' && isSectionInstructor(request.resource.data.sectionId))
+            || request.resource.data.type == 'instructor'
+          )
+        );
+
+      allow update: if isAuthenticated()
+        && request.resource.data.keys().hasOnly([
+          'type', 'sectionId', 'createdBy', 'createdAt', 'expiresAt', 'maxUses', 'currentUses'
+        ])
+        && request.resource.data.type == resource.data.type
+        && request.resource.data.sectionId == resource.data.sectionId
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.expiresAt == resource.data.expiresAt
+        && request.resource.data.maxUses == resource.data.maxUses
+        && request.resource.data.currentUses == resource.data.currentUses + 1
+        && isInviteValid(resource.data);
+
+      allow delete: if isAuthenticated()
+        && (request.auth.uid == resource.data.createdBy || isAdmin());
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }
