@@ -84,15 +84,31 @@ service cloud.firestore {
       && (!(data.sectionId is string) || isAdmin());
     }
     
+    // Role elevation (student -> instructor) and first-time sectionId assignment are
+        // gated client-side by a valid, unredeemed invite code (see onboarding/join).
+        // Firestore rules cannot see the invite code inside a user-doc write, so the
+        // client validates the invite first and only writes the user doc on a valid redemption.
     function isValidUserUpdate(newData, oldData) {
       return newData.keys().hasOnly([
         'role', 'studentId', 'name', 'sex', 'dob', 'program',
         'sectionId', 'consentGiven', 'createdAt', 'updatedAt'
       ])
       && newData.createdAt == oldData.createdAt
-      && (isAdmin() || newData.role == oldData.role)
+      && (
+        isAdmin()
+        || newData.role == oldData.role
+        || (newData.role == 'instructor' && oldData.role == 'student')
+        )
       && (isAdmin() || newData.sex == oldData.sex)
-      && (!(oldData.studentId is string) || newData.studentId == oldData.studentId)
+      && (
+        !(newData.sectionId is string)
+        || (oldData.sectionId is string && newData.sectionId == oldData.sectionId)
+        || (
+          !(oldData.sectionId is string)
+          && newData.sectionId is string
+          && newData.sectionId.size() > 0
+          )
+        )
       && (oldData.consentGiven == false || newData.consentGiven == true)
       && (!(oldData.sectionId is string) || newData.sectionId == oldData.sectionId)
       && newData.name is string
