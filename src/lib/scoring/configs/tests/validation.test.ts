@@ -160,6 +160,44 @@ describe('Test Configuration Validation', () => {
       expect(pushUp.contextDimensions.variation).toContain('modified');
     });
   });
+
+  describe('Low Planking (ungraded, no norms)', () => {
+    it('should pass schema validation without classificationOrder entries', () => {
+      const result = TestConfigSchema.safeParse(lowPlanking);
+      if (!result.success) {
+        console.error('Low Planking validation errors:', result.error.errors);
+      }
+      expect(result.success).toBe(true);
+    });
+
+    it('should have empty norms, classificationOrder, and points', () => {
+      expect(lowPlanking.norms.length).toBe(0);
+      expect(lowPlanking.classificationOrder.length).toBe(0);
+      expect(Object.keys(lowPlanking.points).length).toBe(0);
+    });
+
+    it('should be marked as ungraded', () => {
+      expect(lowPlanking.inclusion.default).toBe('ungraded');
+    });
+
+    it('should score as ungraded in the engine', async () => {
+      const { scoreActivity } = await import('../../engine');
+      const student = {
+        sex: 'male' as const,
+        dateOfBirth: new Date(2005, 0, 1),
+        assessmentDate: new Date(2027, 0, 2),
+      };
+      const result = scoreActivity(
+        lowPlanking as any,
+        { value: 45 },
+        student
+      );
+      expect(result.status).toBe('ungraded');
+      expect(result.classification).toBeNull();
+      expect(result.points).toBeNull();
+      expect(result.selectedValue).toBe(45);
+    });
+  });
 });
 
 describe('Assessment Plan Validation', () => {

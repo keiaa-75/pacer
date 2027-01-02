@@ -43,19 +43,35 @@ export function scoreActivity(
     const selectedValue = selectValue(config, normalizedValues, rawInput);
     auditTrail.selectedValue = selectedValue;
 
-    // Step 4: Resolve context dimensions (age, variation)
+    // Step 4: Handle ungraded tests with no norms (e.g., Low Planking)
+    // These tests record a measurement but do not classify or award points.
+    if (config.inclusion.default === 'ungraded' && config.norms.length === 0) {
+      return {
+        testId: config.id,
+        status: 'ungraded',
+        rawInput,
+        normalizedValue: selectedValue,
+        selectedValue,
+        classification: null,
+        points: null,
+        configVersion: config.configVersion,
+        auditTrail,
+      };
+    }
+
+    // Step 5: Resolve context dimensions (age, variation)
     const context = resolveContext(config, student, rawInput);
     auditTrail.ageUsed = context.age;
     auditTrail.variationUsed = context.variation;
 
-    // Step 5: Find matching norm group
+    // Step 6: Find matching norm group
     const normGroup = findNormGroup(config.norms, context);
     if (!normGroup) {
       throw new Error('No matching norm group found for context');
     }
     auditTrail.normGroupMatched = formatNormGroupKey(normGroup);
 
-    // Step 6: Match value against norm ranges
+    // Step 7: Match value against norm ranges
     const classification = matchNorm(
       selectedValue,
       normGroup.ranges,
@@ -68,7 +84,7 @@ export function scoreActivity(
       throw new Error(`Value ${selectedValue} does not match any norm range`);
     }
 
-    // Step 7: Map classification to points
+    // Step 8: Map classification to points
     if (config.inclusion.default !== 'ungraded') {
       const points = lookupPoints(classification, config.points);
       auditTrail.points = points;

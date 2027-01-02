@@ -78,6 +78,7 @@ export interface TestConfig {
   norms: NormGroup[];
   
   // Classification order (for overlap resolution)
+  // Required for tests with norms; may be empty for ungraded tests with no norms
   classificationOrder: string[];
   
   // Points & Inclusion
@@ -88,6 +89,35 @@ export interface TestConfig {
   
   // Rules & Provenance
   overlapResolution?: 'higherRating';
+  sourceReference: string;
+  rulingReferences?: string[];
+  configVersion: string;
+}
+
+export interface AssessmentPlan {
+  id: string;
+  displayName: string;
+  description?: string;
+  activities: Array<{
+    testId: string;
+    inclusion: InclusionStatus;
+  }>;
+  sourceReference: string;
+  rulingReferences?: string[];
+  configVersion: string;
+}
+
+export interface GradingScale {
+  id: string;
+  displayName: string;
+  description?: string;
+  roundingMode: RoundingMode;
+  scale: Array<{
+    roundedPoints: number;
+    rating: string;
+    gradeRange: string;
+    equivalent: number;
+  }>;
   sourceReference: string;
   rulingReferences?: string[];
   configVersion: string;

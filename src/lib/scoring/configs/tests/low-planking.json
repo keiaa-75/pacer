@@ -10,6 +10,7 @@
   "performanceDirection": "higher",
   "contextDimensions": {},
   "norms": [],
+  "classificationOrder": [],
   "points": {},
   "inclusion": { "default": "ungraded" },
   "sourceReference": "standard.md (CSPEAR Day 1 schedule only — no protocol in source)",
