@@ -1,0 +1,102 @@
+flowchart TD
+    subgraph Onboarding["1. Onboarding & Role Assignment"]
+        direction TB
+        O1["[S/I] User signs in with Google"] --> O2{"[SYS] First sign-in?"}
+        O2 -->|Yes| O3["[S/I] Profile completion<br/>(Student ID, Name, Sex, DOB, Program)"]
+        O3 --> O4["[S/I] Consent checkbox<br/>(links to privacy policy)"]
+        O4 --> O5{"[S/I] Has invite code?"}
+        
+        O5 -->|Student Code| O6["[S] Enter section join code"]
+        O6 --> O7["[SYS] Validate code in 'sections'<br/>Bind user to section as Student"]
+        O7 --> O8["[S] Student Dashboard"]
+        
+        O5 -->|Instructor Code| O9["[I] Enter instructor invite code"]
+        O9 --> O10["[SYS] Validate code in 'invites' collection<br/>(Check: exists, not expired, uses < maxUses)"]
+        O10 --> O11["[SYS] Increment 'currentUses'<br/>Bind user to section as Instructor"]
+        O11 --> O12["[I] Instructor Dashboard"]
+        
+        O5 -->|No Code| O13["[I] Instructor Dashboard<br/>(Can generate new invite codes)"]
+        
+        O2 -->|No| O14{"[SYS] Role?"}
+        O14 -->|Student| O8
+        O14 -->|Instructor| O12
+    end
+
+    subgraph Entry["2. Student Result Entry (Per Session)"]
+        direction TB
+        E1["[S] Opens active session"] --> E2["[S] Views activity list<br/>(not started / pending / flagged / approved / exempt)"]
+        E2 --> E3{"[S] Selects activity"}
+        E3 --> E4["[S] Enters raw values<br/>(test-specific input shape)"]
+        E4 --> E5["[SYS] Engine computes classification + points<br/>using current configVersion"]
+        E5 --> E6["[SYS] Saves assessment<br/>status = 'pending'<br/>(Drafted locally if offline, syncs when online)"]
+        E6 --> E7{"[S] More activities?"}
+        E7 -->|Yes| E2
+        E7 -->|No| E8["[S] Session entry complete"]
+    end
+
+    subgraph Flagging["3. Peer Flagging"]
+        direction TB
+        F1["[S] Views section-mate's 'pending' or 'approved' result"] --> F2["[S] Flags record with reason"]
+        F2 --> F3["[SYS] Status → 'flagged'<br/>+ Audit trail entry created"]
+        F3 --> F4["[I] Sees flagged item in review queue"]
+    end
+
+    subgraph Review["4. Instructor Review & Approval"]
+        direction TB
+        R1["[I] Opens session review"] --> R2["[I] Views 'pending' and 'flagged' results"]
+        R2 --> R3{"[I] Decision"}
+        
+        R3 -->|Approve| R4["[SYS] Status → 'approved'"]
+        R4 --> R5["[SYS] Notification sent to student"]
+        
+        R3 -->|Reject| R6["[SYS] Status → 'rejected'<br/>+ Reason recorded in audit trail"]
+        R6 --> R7["[SYS] Notification sent to student"]
+        R7 --> R8["[S] Sees rejection in alerts tab"]
+        R8 --> R9["[S] Re-enters result"]
+        R9 --> E4
+        
+        R5 --> R10{"[I] All required activities resolved?"}
+        R10 -->|Yes| R11["[I] Marks session 'complete'"]
+        R10 -->|No| R2
+    end
+
+    subgraph Exemption["5. Exemption Flow"]
+        direction TB
+        X1{"[S] Cannot perform test?"}
+        X1 -->|Yes, before session complete| X2["[S] Requests exemption with reason"]
+        X2 --> X3["[SYS] Status → 'exemption_pending'"]
+        X3 --> X4{"[I] Decision"}
+        
+        X4 -->|Approve| X5["[SYS] Status → 'exempt'<br/>+ Reason recorded"]
+        X5 --> X6["[SYS] Excluded from grade denominator"]
+        X6 --> X7["[SYS] Notification to student"]
+        
+        X4 -->|Deny| X8["[SYS] Status → 'pending'<br/>+ Notification: perform the test"]
+        X8 --> E4
+        
+        X1 -->|No, or session already complete| X9["[SYS] Action blocked<br/>(Must perform test or instructor overrides)"]
+    end
+
+    subgraph Notifications["6. Notifications (Alerts Tab)"]
+        direction TB
+        N1["[SYS] Event Triggers"] --> N2["Result approved"]
+        N1 --> N3["Result rejected (re-enter)"]
+        N1 --> N4["Exemption approved"]
+        N1 --> N10["Exemption denied"]
+        N1 --> N11["Peer flagged your result"]
+        
+        N2 --> N5["[S/I] Appears in recipient's alerts tab"]
+        N3 --> N5
+        N4 --> N5
+        N10 --> N5
+        N11 --> N5
+    end
+
+    O8 -.-> E1
+    O12 -.-> R1
+    O12 -.-> X4
+    F4 -.-> R2
+    R11 -.-> N1
+    X7 -.-> N1
+    X8 -.-> N1
+    F2 -.-> N1
