@@ -1,62 +1,61 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-
     function isAuthenticated() {
       return request.auth != null;
     }
-
+    
     function isCvsuEmail() {
       return request.auth.token.email.matches('.*@cvsu\\.edu\\.ph$');
     }
-
+    
     function isAdmin() {
       return isAuthenticated()
         && request.auth.token.email == 'w.keiaa.nim@gmail.com'
         && request.auth.token.email_verified == true;
     }
-
+    
     function getUserDoc() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid));
     }
-
+    
     function getUserData() {
       return getUserDoc().data;
     }
-
+    
     function userExists() {
       return getUserDoc() != null;
     }
-
+    
     function isStudent() {
       return userExists() && getUserData().role == 'student';
     }
-
+    
     function isInstructor() {
       return userExists() && getUserData().role == 'instructor';
     }
-
+    
     function getUserSectionId() {
       return isStudent() ? getUserData().sectionId : null;
     }
-
+    
     function hasConsent() {
       return userExists() && getUserData().consentGiven == true;
     }
-
+    
     function isSectionInstructor(sectionId) {
       return isInstructor()
         && get(/databases/$(database)/documents/sections/$(sectionId)).data.instructorId == request.auth.uid;
     }
-
+    
     function sectionExists(sectionId) {
       return get(/databases/$(database)/documents/sections/$(sectionId)) != null;
     }
-
+    
     function sessionExists(sessionId) {
       return get(/databases/$(database)/documents/sessions/$(sessionId)) != null;
     }
-
+    
     function isValidNewUser(data) {
       return data.keys().hasOnly([
         'role', 'studentId', 'name', 'sex', 'dob', 'program',
@@ -64,7 +63,7 @@ service cloud.firestore {
       ])
       && data.role is string
       && data.role in ['student', 'instructor']
-      && (isAdmin() || data.role == 'student')
+      && (isAdmin() || (data.role == 'student' && isCvsuEmail()))
       && data.name is string
       && data.name.size() > 0
       && data.name.size() <= 100
@@ -74,7 +73,7 @@ service cloud.firestore {
       && data.program is string
       && data.program.size() > 0
       && data.program.size() <= 100
-      && data.consentGiven is boolean
+      && data.consentGiven is bool
       && data.consentGiven == true
       && data.createdAt is timestamp
       && data.updatedAt is timestamp
@@ -83,9 +82,8 @@ service cloud.firestore {
         || (data.role == 'instructor' && !(data.studentId is string))
       )
       && (!(data.sectionId is string) || isAdmin());
-      && (isAdmin() || (data.role == 'student' && isCvsuEmail()))
     }
-
+    
     function isValidUserUpdate(newData, oldData) {
       return newData.keys().hasOnly([
         'role', 'studentId', 'name', 'sex', 'dob', 'program',
@@ -106,11 +104,11 @@ service cloud.firestore {
       && newData.program is string
       && newData.program.size() > 0
       && newData.program.size() <= 100
-      && newData.consentGiven is boolean
+      && newData.consentGiven is bool
       && newData.consentGiven == true
       && newData.updatedAt is timestamp;
     }
-
+    
     function isValidSection(data) {
       return data.keys().hasOnly([
         'name', 'program', 'instructorId', 'semester', 'description', 'createdAt'
@@ -129,7 +127,7 @@ service cloud.firestore {
       && (!(data.description is string) || (data.description is string && data.description.size() <= 500))
       && data.createdAt is timestamp;
     }
-
+    
     function isValidSectionUpdate(newData, oldData) {
       return newData.keys().hasOnly([
         'name', 'program', 'instructorId', 'semester', 'description', 'createdAt'
@@ -147,7 +145,7 @@ service cloud.firestore {
       && newData.semester.size() <= 50
       && (!(newData.description is string) || (newData.description is string && newData.description.size() <= 500));
     }
-
+    
     function isValidSession(data) {
       return data.keys().hasOnly([
         'sectionId', 'planId', 'instructorId', 'sessionType',
@@ -172,7 +170,7 @@ service cloud.firestore {
       && data.createdAt is timestamp
       && data.updatedAt is timestamp;
     }
-
+    
     function isValidSessionUpdate(newData, oldData) {
       return newData.keys().hasOnly([
         'sectionId', 'planId', 'instructorId', 'sessionType',
@@ -188,7 +186,7 @@ service cloud.firestore {
       && newData.status in ['draft', 'active', 'complete']
       && newData.updatedAt is timestamp;
     }
-
+    
     function isValidAssessment(data) {
       return data.keys().hasOnly([
         'sessionId', 'studentId', 'testId', 'rawInput', 'computed',
@@ -219,17 +217,17 @@ service cloud.firestore {
       && data.createdAt is timestamp
       && data.updatedAt is timestamp;
     }
-
+    
     function isValidAuditEntry(entry) {
       return entry is map
-        && entry.keys().hasOnly(['action', 'actorId', 'timestamp', 'previousValue', 'newValue', 'reason'])
-        && entry.action is string
-        && entry.action in ['created', 'corrected', 'approved', 'flagged', 'rejected', 'exemption_requested', 'exemption_approved', 'exemption_denied', 're_entered']
-        && entry.actorId is string
-        && entry.actorId.size() > 0
-        && entry.timestamp is timestamp;
+      && entry.keys().hasOnly(['action', 'actorId', 'timestamp', 'previousValue', 'newValue', 'reason'])
+      && entry.action is string
+      && entry.action in ['created', 'corrected', 'approved', 'flagged', 'rejected', 'exemption_requested', 'exemption_approved', 'exemption_denied', 're_entered']
+      && entry.actorId is string
+      && entry.actorId.size() > 0
+      && entry.timestamp is timestamp;
     }
-
+    
     function isValidAssessmentUpdate(newData, oldData) {
       return newData.keys().hasOnly([
         'sessionId', 'studentId', 'testId', 'rawInput', 'computed',
@@ -253,7 +251,7 @@ service cloud.firestore {
       && newData.updatedAt is timestamp
       && isValidStatusTransition(newData, oldData);
     }
-
+    
     function isValidStatusTransition(newData, oldData) {
       let oldStatus = oldData.status;
       let newStatus = newData.status;
@@ -261,7 +259,6 @@ service cloud.firestore {
       let sessionInstructorId = get(/databases/$(database)/documents/sessions/$(oldData.sessionId)).data.instructorId;
       let isSessionInstructor = isInstructor() && request.auth.uid == sessionInstructorId;
       let adminCanDoAnything = isAdmin();
-
       return (
         (oldStatus == 'rejected' && newStatus == 'pending' && isOwner)
         || (oldStatus == 'pending' && newStatus == 'exemption_pending' && isOwner)
@@ -274,7 +271,7 @@ service cloud.firestore {
         || (oldStatus == newStatus && (isOwner || isSessionInstructor || adminCanDoAnything))
       );
     }
-
+    
     function isValidInvite(data) {
       return data.keys().hasOnly([
         'type', 'sectionId', 'createdBy', 'createdAt', 'expiresAt', 'maxUses', 'currentUses'
@@ -293,12 +290,12 @@ service cloud.firestore {
       && data.currentUses is number
       && data.currentUses >= 0;
     }
-
+    
     function isInviteValid(inviteData) {
       return (!(inviteData.expiresAt is timestamp) || inviteData.expiresAt > request.time)
-        && (!(inviteData.maxUses is number) || inviteData.currentUses < inviteData.maxUses);
+      && (!(inviteData.maxUses is number) || inviteData.currentUses < inviteData.maxUses);
     }
-
+    
     match /users/{userId} {
       allow read: if isAuthenticated() && (
         request.auth.uid == userId
@@ -306,45 +303,38 @@ service cloud.firestore {
         || (isInstructor() && resource.data.sectionId is string && isSectionInstructor(resource.data.sectionId))
         || isAdmin()
       );
-
       allow create: if isAuthenticated()
         && request.auth.uid == userId
         && isValidNewUser(request.resource.data);
-
       allow update: if isAuthenticated()
         && (request.auth.uid == userId || isAdmin())
         && isValidUserUpdate(request.resource.data, resource.data);
-
       allow delete: if isAdmin();
     }
-
+    
     match /sections/{sectionId} {
       allow read: if isAuthenticated() && (
         isSectionInstructor(sectionId)
         || (isStudent() && getUserSectionId() == sectionId)
         || isAdmin()
       );
-
       allow create: if isAuthenticated()
         && (isInstructor() || isAdmin())
         && isValidSection(request.resource.data)
         && (isAdmin() || request.resource.data.instructorId == request.auth.uid);
-
       allow update: if isAuthenticated()
         && (isSectionInstructor(sectionId) || isAdmin())
         && isValidSectionUpdate(request.resource.data, resource.data);
-
       allow delete: if isAuthenticated()
         && (isSectionInstructor(sectionId) || isAdmin());
     }
-
+    
     match /sessions/{sessionId} {
       allow read: if isAuthenticated() && (
         isSectionInstructor(resource.data.sectionId)
         || (isStudent() && getUserSectionId() == resource.data.sectionId)
         || isAdmin()
       );
-
       allow create: if isAuthenticated()
         && (isInstructor() || isAdmin())
         && isValidSession(request.resource.data)
@@ -356,36 +346,33 @@ service cloud.firestore {
             && request.resource.data.instructorId == request.auth.uid
           )
         );
-
       allow update: if isAuthenticated()
         && (isSectionInstructor(resource.data.sectionId) || isAdmin())
         && isValidSessionUpdate(request.resource.data, resource.data);
-
       allow delete: if isAuthenticated()
         && (isSectionInstructor(resource.data.sectionId) || isAdmin());
     }
-
+    
     match /assessments/{assessmentId} {
       function getSessionSectionId() {
         return get(/databases/$(database)/documents/sessions/$(resource.data.sessionId)).data.sectionId;
       }
-
+      
       function getNewSessionSectionId() {
         return get(/databases/$(database)/documents/sessions/$(request.resource.data.sessionId)).data.sectionId;
       }
-
+      
       function isSessionInstructor() {
         return isInstructor()
           && get(/databases/$(database)/documents/sessions/$(resource.data.sessionId)).data.instructorId == request.auth.uid;
       }
-
+      
       allow read: if isAuthenticated() && hasConsent() && (
         request.auth.uid == resource.data.studentId
         || (isStudent() && getUserSectionId() == getSessionSectionId())
         || isSessionInstructor()
         || isAdmin()
       );
-
       allow create: if isAuthenticated()
         && hasConsent()
         && isStudent()
@@ -398,17 +385,14 @@ service cloud.firestore {
         && isValidAuditEntry(request.resource.data.auditTrail[0])
         && request.resource.data.auditTrail[0].action == 'created'
         && request.resource.data.auditTrail[0].actorId == request.auth.uid;
-
       allow update: if isAuthenticated()
         && hasConsent()
         && isValidAssessmentUpdate(request.resource.data, resource.data);
-
       allow delete: if isAdmin();
     }
-
+    
     match /invites/{code} {
       allow read: if isAuthenticated();
-
       allow create: if isAuthenticated()
         && (isInstructor() || isAdmin())
         && isValidInvite(request.resource.data)
@@ -421,7 +405,6 @@ service cloud.firestore {
             || request.resource.data.type == 'instructor'
           )
         );
-
       allow update: if isAuthenticated()
         && request.resource.data.keys().hasOnly([
           'type', 'sectionId', 'createdBy', 'createdAt', 'expiresAt', 'maxUses', 'currentUses'
@@ -434,11 +417,10 @@ service cloud.firestore {
         && request.resource.data.maxUses == resource.data.maxUses
         && request.resource.data.currentUses == resource.data.currentUses + 1
         && isInviteValid(resource.data);
-
       allow delete: if isAuthenticated()
         && (request.auth.uid == resource.data.createdBy || isAdmin());
     }
-
+    
     match /{document=**} {
       allow read, write: if false;
     }
