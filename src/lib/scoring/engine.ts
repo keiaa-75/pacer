@@ -4,6 +4,7 @@ import type {
   RawActivityInput,
   ActivityResult,
   AuditTrail,
+  PushUpVariation,
 } from './types';
 import { calculateAge, resolveAgeBand } from './age';
 import { normalizeMeasurement, normalizeAttempts } from './normalize';
@@ -43,8 +44,9 @@ export function scoreActivity(
     auditTrail.selectedValue = selectedValue;
 
     // Step 4: Resolve context dimensions (age, variation)
-    const context = resolveContext(config, student);
+    const context = resolveContext(config, student, rawInput);
     auditTrail.ageUsed = context.age;
+    auditTrail.variationUsed = context.variation;
 
     // Step 5: Find matching norm group
     const normGroup = findNormGroup(config.norms, context);
@@ -124,6 +126,18 @@ function validateInputShape(config: TestConfig, input: RawActivityInput): void {
   if (shape === 'structured' && (!('level' in input) || !('shuttle' in input))) {
     throw new Error('Expected structured input with "level" and "shuttle" fields');
   }
+
+  // Push-Up specific: men are not permitted to perform modified push-ups
+  if (
+    config.id === 'push-up' &&
+    shape === 'scalar' &&
+    'variation' in input &&
+    (input as { variation?: PushUpVariation }).variation === 'modified'
+  ) {
+    // We cannot know sex here (it lives on StudentContext), so we defer this
+    // check to resolveContext where both the input variation and student sex
+    // are available.
+  }
 }
 
 /**
@@ -131,14 +145,12 @@ function validateInputShape(config: TestConfig, input: RawActivityInput): void {
  */
 function normalizeInput(config: TestConfig, input: RawActivityInput): number[] {
   if (config.inputShape === 'derived') {
-    // BMI calculation
     const derivedInput = input as { weight: number; height: number };
     const bmi = calculateBMI(derivedInput.weight, derivedInput.height);
     return [bmi];
   }
 
   if (config.inputShape === 'structured') {
-    // Beep Test reduction
     const structuredInput = input as { level: number; shuttle: number };
     const level = reduceBeepTestToLevel(structuredInput.level, structuredInput.shuttle);
     return [level];
@@ -174,7 +186,6 @@ function selectValue(
   rawInput: RawActivityInput
 ): number {
   if (config.inputShape === 'paired') {
-    // Composite aggregation (Zipper)
     if (!config.compositeAggregation) {
       throw new Error('Paired input requires compositeAggregation config');
     }
@@ -186,7 +197,6 @@ function selectValue(
   }
 
   if (config.inputShape === 'repeated-attempts') {
-    // Attempt selection
     if (!config.attempts) {
       throw new Error('Repeated-attempts input requires attempts config');
     }
@@ -197,7 +207,6 @@ function selectValue(
     );
   }
 
-  // Scalar, derived, or structured - just return the single value
   return normalizedValues[0];
 }
 
@@ -206,14 +215,20 @@ function selectValue(
  */
 function resolveContext(
   config: TestConfig,
-  student: StudentContext
+  student: StudentContext,
+  rawInput: RawActivityInput
 ): {
   sex?: 'male' | 'female';
   age?: number;
   ageBand?: { min: number; max: number };
   variation?: string;
 } {
-  const context: any = {};
+  const context: {
+    sex?: 'male' | 'female';
+    age?: number;
+    ageBand?: { min: number; max: number };
+    variation?: string;
+  } = {};
 
   if (config.contextDimensions.sex) {
     context.sex = student.sex;
@@ -223,11 +238,10 @@ function resolveContext(
     const age = calculateAge(student.dateOfBirth, student.assessmentDate);
     context.age = age;
 
-    // Resolve age band
     const ageBands = config.norms
       .filter(n => n.ageBand)
       .map(n => n.ageBand!);
-    
+
     const uniqueBands = Array.from(
       new Map(ageBands.map(b => [`${b.min}-${b.max}`, b])).values()
     );
@@ -238,11 +252,54 @@ function resolveContext(
     }
   }
 
-  // Variation is provided in the raw input for Push-Up
+  // Variation: only meaningful when the config declares a variation dimension
+  // and the input supplies one. Currently applies to Push-Up.
   if (config.contextDimensions.variation && config.id === 'push-up') {
-    // For Push-Up, variation comes from the input
-    // This will be handled by the caller passing the variation in the input
-    // For now, we'll need to extend the input types to include variation
+    const scalarInput = rawInput as { variation?: PushUpVariation };
+    const variation = scalarInput.variation;
+
+    if (!variation) {
+      throw new Error(
+        'Push-Up input requires a "variation" field ("standard" or "modified")'
+      );
+    }
+
+    // College rule: men may perform standard push-ups only.
+    // A men's modified push-up is invalid for Pacer grading and must not be
+    // silently scored against another table.
+    if (student.sex === 'male' && variation === 'modified') {
+      throw new Error(
+        'Modified push-up is not permitted for men under college rules'
+      );
+    }
+
+    // Verify the requested variation actually has norms in this config.
+    const allowedVariations = config.contextDimensions.variation ?? [];
+    if (!allowedVariations.includes(variation)) {
+      throw new Error(
+        `Unsupported variation "${variation}" for ${config.displayName}`
+      );
+    }
+
+    // Verify a norm group exists for this sex + variation + age combination.
+    const hasMatchingNorm = config.norms.some(
+      n =>
+        (!n.sex || n.sex === student.sex) &&
+        (!n.variation || n.variation === variation) &&
+        (!n.ageBand ||
+          (context.ageBand &&
+            n.ageBand.min === context.ageBand.min &&
+            n.ageBand.max === context.ageBand.max))
+    );
+    if (!hasMatchingNorm) {
+      throw new Error(
+        `No norm table found for ${config.displayName} ` +
+          `(sex=${student.sex}, variation=${variation}, ` +
+          `ageBand=${context.ageBand?.min}-${context.ageBand?.max})`
+      );
+    }
+
+    context.variation = variation;
   }
 
   return context;
@@ -251,7 +308,11 @@ function resolveContext(
 /**
  * Format a norm group key for audit purposes.
  */
-function formatNormGroupKey(group: any): string {
+function formatNormGroupKey(group: {
+  sex?: string;
+  variation?: string;
+  ageBand?: { min: number; max: number };
+}): string {
   const parts: string[] = [];
   if (group.sex) parts.push(`sex=${group.sex}`);
   if (group.variation) parts.push(`variation=${group.variation}`);

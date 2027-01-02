@@ -4,6 +4,8 @@ import type { TestConfig, AssessmentPlan, GradingScale } from './configs/types';
 // Input Types
 // ============================================================================
 
+export type PushUpVariation = 'standard' | 'modified';
+
 export interface StudentContext {
   sex: 'male' | 'female';
   dateOfBirth: Date;
@@ -19,6 +21,12 @@ export type RawActivityInput =
 
 export interface ScalarInput {
   value: number;
+  /**
+   * Optional variation for tests that distinguish performed variations
+   * (currently only Push-Up: 'standard' | 'modified').
+   * Ignored by tests whose config does not declare a variation dimension.
+   */
+  variation?: PushUpVariation;
 }
 
 export interface DerivedInput {
@@ -52,6 +60,7 @@ export interface AuditTrail {
   normalizedValues: number[];
   selectedValue: number;
   ageUsed?: number;
+  variationUsed?: string;
   normGroupMatched?: string;
   classification: string | null;
   points: number | null;
